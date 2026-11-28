@@ -309,6 +309,30 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Segmenter.acceptCanvas(plain: plain, wide: wide, image: img), .reject)
     }
 
+    func testLighterPatchOfDarkGarmentIsNotCutOutButRealGapIs() {
+        // Grey concrete; a black garment with a lighter grey patch (a sheen or fold), which is
+        // neutral like the floor and about 45% as bright, so it reads as "floor in shadow"; and a
+        // real gap showing the floor itself that the network filled in.
+        let fw = 640, fh = 480, pw = 320, ph = 240
+        var seed: UInt32 = 7
+        func noise() -> Int { seed = seed &* 1_664_525 &+ 1_013_904_223; return Int(seed >> 29) - 4 }
+        var full = RGBAImage(width: fw, height: fh, fill: (0, 0, 0))
+        for y in 0..<fh { for x in 0..<fw {
+            let item = x >= 120 && x < 520 && y >= 80 && y < 400
+            let patch = x >= 200 && x < 300 && y >= 150 && y < 250
+            let gap = x >= 380 && x < 430 && y >= 250 && y < 300
+            let c = !item || gap ? (160, 158, 150) : patch ? (70, 70, 66) : (30, 30, 28)
+            let i = (y * fw + x) * 4, e = noise()
+            full.pixels[i] = UInt8(c.0 + e); full.pixels[i + 1] = UInt8(c.1 + e); full.pixels[i + 2] = UInt8(c.2 + e)
+        } }
+        var prob = Plane(width: pw, height: ph, value: 0)
+        for y in 40..<200 { for x in 60..<260 { prob.data[y * pw + x] = 1 } }
+        let m = Matting.refine(full: full, segmentation: Segmentation(prob: prob, instanceCount: 1, zoomed: false))
+        XCTAssertEqual(m.alpha[200 * fw + 250], 255, "lighter patch of the garment cut out")
+        XCTAssertLessThan(m.alpha[275 * fw + 405], 60, "real gap not cut out")
+        XCTAssertEqual(m.alpha[300 * fw + 160], 255, "garment")
+    }
+
     func testFalseHoleIsFilledButRealGapIsKept() {
         // Grey floor; a dark item with two non-solid patches inside it: one where the floor shows
         // through (a real gap) and one that is the item's own slightly lighter material.

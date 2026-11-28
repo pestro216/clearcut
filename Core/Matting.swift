@@ -115,7 +115,7 @@ public enum Matting {
         var fgArea = fg.reduce(0) { $0 + ($1 ? 1 : 0) }
 
         // 2. Colour evidence.
-        var zPlane: Plane?
+        var zPlane: (z: Plane, match: Plane)?
         if options.colourEvidence {
             let ev = colourEvidence(R: R, G: G, B: B, prob: &p, fg: &fg, longSide: longW, notes: &notes, zOut: &zPlane)
             if let warning = ev { flags.append(warning) }
@@ -145,11 +145,12 @@ public enum Matting {
 
         // Background left between parts of the item: patches in the final cutout that look exactly
         // like the background and are surrounded by product that does not (comb teeth, a handle).
-        if let z = zPlane {
+        if let maps = zPlane {
+            let z = maps.z, match = maps.match
             let aw = Plane(bytes: alpha, width: full.width, height: full.height).resized(width: ww, height: wh)
             var inside = [Bool](repeating: false, count: n)
             let solid = aw.map { $0 > 0.5 ? 1 : 0 }.boxBlurred(radius: 2)
-            for i in 0..<n where solid.data[i] >= 0.999 && z.data[i] < 4 { inside[i] = true }
+            for i in 0..<n where solid.data[i] >= 0.999 && match.data[i] < 4 { inside[i] = true }
             let (lab, sz) = Regions.label(inside, width: ww, height: wh)
             var ring = [[Float]](repeating: [], count: sz.count)
             for i in 0..<n {
@@ -356,7 +357,7 @@ public enum Matting {
 
     /// Returns a warning when the photo's colours disagree strongly with the model.
     private static func colourEvidence(R: Plane, G: Plane, B: Plane, prob p: inout Plane, fg: inout [Bool],
-                                       longSide: Float, notes: inout [String: Double], zOut: inout Plane?) -> String? {
+                                       longSide: Float, notes: inout [String: Double], zOut: inout (z: Plane, match: Plane)?) -> String? {
         let w = p.width, h = p.height, n = w * h
         let fgPlane = Plane(width: w, height: h, data: fg.map { $0 ? 1 : 0 })
 
@@ -401,16 +402,22 @@ public enum Matting {
         let bR = bgEstimate(R), bG = bgEstimate(G), bB = bgEstimate(B)
 
         // Distance from the background, tolerant of shadows (darker, same hue).
+        // `E` is the plain colour distance, with no allowance for shadow. A gap in the item shows
+        // the surface itself, so only `E` decides what looks like a gap: with the shadow allowance,
+        // the lighter folds of a black or grey garment on grey concrete pass as "floor in shadow"
+        // and get cut out as see-through blotches (28 Nov 2026, Columbia close-ups).
         var D = [Float](repeating: 0, count: n)
+        var E = [Float](repeating: 0, count: n)
         var shadowLike = [Bool](repeating: false, count: n)
-        D.withUnsafeMutableBufferPointer { dBuf in shadowLike.withUnsafeMutableBufferPointer { sBuf in
-            let dp = dBuf, sp = sBuf
+        D.withUnsafeMutableBufferPointer { dBuf in shadowLike.withUnsafeMutableBufferPointer { sBuf in E.withUnsafeMutableBufferPointer { eBuf in
+            let dp = dBuf, sp = sBuf, ep = eBuf
             Parallel.forBands(n, grain: 16_384) { range in
                 for i in range {
                     let r = R.data[i], g = G.data[i], b = B.data[i]
                     let rb = bR.data[i], gb = bG.data[i], bb = bB.data[i]
                     let dr = r - rb, dg = g - gb, db = b - bb
                     let euclid = sqrt(dr * dr + dg * dg + db * db)
+                    ep[i] = euclid
                     let L = (r + g + b) / 3 + 0.004, Lb = (rb + gb + bb) / 3 + 0.004
                     let ratio = L / Lb
                     let cr = r / L - rb / Lb, cg = g / L - gb / Lb, cb = b / L - bb / Lb
@@ -423,14 +430,15 @@ public enum Matting {
                     }
                 }
             }
-        } }
+        } } }
 
         // Background noise level (robust).
-        var bgD: [Float] = []
-        bgD.reserveCapacity(bgCount / 7 + 1)
+        var bgD: [Float] = [], bgE: [Float] = []
+        bgD.reserveCapacity(bgCount / 7 + 1); bgE.reserveCapacity(bgCount / 7 + 1)
         var k = 0
-        for i in 0..<n where bgW[i] == 1 { if k % 7 == 0 { bgD.append(D[i]) }; k += 1 }
+        for i in 0..<n where bgW[i] == 1 { if k % 7 == 0 { bgD.append(D[i]); bgE.append(E[i]) }; k += 1 }
         let noise = max(0.012, median(bgD) * 1.4826)
+        let noiseE = max(0.012, median(bgE) * 1.4826)
         notes["backgroundNoise"] = Double(noise)
 
         // How clearly the item stands apart from the background.
@@ -442,7 +450,8 @@ public enum Matting {
         // Distance from the background in noise units, lightly smoothed. Made once: the carving
         // below and the "background left inside" check after the guided filter both use it.
         let zMap: Plane? = separation >= 8 ? Plane(width: w, height: h, data: D).map { $0 / noise }.boxBlurred(radius: 1) : nil
-        if let zMap { zOut = zMap }
+        let matchMap: Plane? = zMap == nil ? nil : Plane(width: w, height: h, data: E).map { $0 / noiseE }.boxBlurred(radius: 1)
+        if let zMap, let matchMap { zOut = (zMap, matchMap) }
         guard separation >= 6 else {
             notes["colourEvidence"] = 0
             return "Item and background are similar in colour, so edges may be soft"
@@ -494,9 +503,9 @@ public enum Matting {
         // product that is itself clearly different from the background. A light product on a
         // light surface fails that second test, so it is never carved into.
         var carved = 0
-        if let z = zMap {
+        if let z = zMap, let match = matchMap {
             var hole = [Bool](repeating: false, count: n)
-            for i in 0..<n where fg[i] && z.data[i] < 2.5 { hole[i] = true }
+            for i in 0..<n where fg[i] && match.data[i] < 2.5 { hole[i] = true }
             let (hl, hs) = Regions.label(hole, width: w, height: h)
             debugHook?("z", z.map { min(1, $0 / 10) })
             debugHook?("prob_before_carve", p)
