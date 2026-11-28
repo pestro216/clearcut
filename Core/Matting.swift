@@ -450,7 +450,11 @@ public enum Matting {
         // Distance from the background in noise units, lightly smoothed. Made once: the carving
         // below and the "background left inside" check after the guided filter both use it.
         let zMap: Plane? = separation >= 8 ? Plane(width: w, height: h, data: D).map { $0 / noise }.boxBlurred(radius: 1) : nil
-        let matchMap: Plane? = zMap == nil ? nil : Plane(width: w, height: h, data: E).map { $0 / noiseE }.boxBlurred(radius: 1)
+        // Looks like the surface on both measures: never more than the shadow-tolerant map alone.
+        let matchMap: Plane? = zMap.map { zm in
+            let e = Plane(width: w, height: h, data: E).map { $0 / noiseE }.boxBlurred(radius: 1)
+            return Plane(width: w, height: h, data: zip(zm.data, e.data).map { max($0, $1) })
+        }
         if let zMap, let matchMap { zOut = (zMap, matchMap) }
         guard separation >= 6 else {
             notes["colourEvidence"] = 0
