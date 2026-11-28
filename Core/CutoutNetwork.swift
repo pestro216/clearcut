@@ -77,11 +77,9 @@ public final class CutoutNetwork: @unchecked Sendable {
     /// first photo must never crash, so the CPU is used everywhere. To revisit: measure peak
     /// memory of a Neural Engine load on a phone with more memory, and only try it where headroom
     /// clearly allows.
-    /// Experimental branch (28 Nov 2026): on again, to see whether the iPhone 11 copes now that
-    /// the rest of the pipeline holds less (one network pass per photo, Apple's finder unloaded
-    /// before the network). The guard below still applies: a crash during the check means the
-    /// CPU from the next launch on. `main` keeps it off.
-    public static let useAcceleration = true
+    /// Experimental branch: tried again on 28 Nov 2026 (build 62) and it crashed the iPhone 11
+    /// again, so it is off here too.
+    public static let useAcceleration = false
 
     /// The model bundled with the app, if present.
     public static func bundled() -> CutoutNetwork? {
