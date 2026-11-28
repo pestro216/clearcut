@@ -1,12 +1,16 @@
 """Turns a cutbench report on the matrix scenes into a surface-by-colour table.
 
-  python3 QA/matrix_report.py QA_OUT/report.md > QA_OUT/matrix.md
+  python3 QA/matrix_report.py QA_OUT/report.md [SCENES_DIR] > QA_OUT/matrix.md
+
+M_ scenes form the fixed surface-by-colour grid; X_ scenes are random setups (any surface, colour
+and light), summarised as shares and listed by their descriptions from SCENES_DIR/*/meta.json.
+The safety net: of the weak results, how many the app flagged, so the customer was told.
 
 Each cell is the overlap (IoU) of the app's cutout with the true one. Under 0.95 is bold (a
 customer would notice), under 0.85 is marked "unusable". "check" means the app flagged the photo
 for a look, which softens a weak score: the customer is told. A scene with no cutout scores 0.
 """
-import re, sys
+import json, os, re, sys
 
 GOOD, BAD = 0.95, 0.85
 
@@ -18,14 +22,14 @@ def rows(path):
             on = True; continue
         if on and line.startswith("## "):
             on = False
-        if on and line.startswith("| M_"):
+        if on and (line.startswith("| M_") or line.startswith("| X_")):
             c = [x.strip() for x in line.strip().strip("|").split("|")]
             out[c[0]] = {"iou": float(c[1]), "missed": c[4], "kept": c[5], "check": c[11].lower().startswith("check")}
         m = re.search(r"\*\*No cutout produced\*\*.*?: (.*?)\. Not included", line)
         if m:
             failed += [n.strip() for n in m.group(1).split(",")]
     for n in failed:
-        if n.startswith("M_"):
+        if n.startswith(("M_", "X_")):
             out[n] = {"iou": 0.0, "missed": "100%", "kept": "", "check": True}
     return out
 
@@ -47,8 +51,15 @@ def cell(r):
     return v + (" check" if r["check"] else "")
 
 
-def main(path):
-    res = rows(path)
+def main(path, scenes=None):
+    every = rows(path)
+    what = {}
+    if scenes:
+        for n in every:
+            try: what[n] = json.load(open(os.path.join(scenes, n, "meta.json")))["what"]
+            except OSError: pass
+    res = {n: r for n, r in every.items() if n.startswith("M_")}
+    rnd = {n: r for n, r in every.items() if n.startswith("X_")}
     surfaces, colours = [], []
     for n in sorted(res):
         s, _, c, _ = parse(n)
@@ -59,6 +70,30 @@ def main(path):
     by = {parse(n)[0:1] + parse(n)[2:]: (n, r) for n, r in res.items()}
 
     print("# Surface and colour matrix\n")
+    allv = list(every.values())
+    weak_all = [r for r in allv if r["iou"] < GOOD]
+    good_all = [r for r in allv if r["iou"] >= GOOD]
+    if allv:
+        print(f"**All {len(allv)} scenes:** {len(good_all) / len(allv):.0%} good (overlap {GOOD} or more), "
+              f"{sum(1 for r in allv if r['iou'] < BAD) / len(allv):.0%} unusable (under {BAD}).\n")
+        print(f"**Safety net:** of the {len(weak_all)} weak results, the app flagged "
+              f"{sum(r['check'] for r in weak_all)} for a look"
+              + (f" ({sum(r['check'] for r in weak_all) / len(weak_all):.0%})" if weak_all else "")
+              + f". It also flagged {sum(r['check'] for r in good_all)} of {len(good_all)} good results (false alarms).\n")
+    if rnd:
+        rv = sorted((r["iou"], n) for n, r in rnd.items())
+        print(f"## Random setups ({len(rnd)})\n")
+        print(f"Any surface, any colour, uneven light. Mean overlap {sum(v for v, _ in rv) / len(rv):.3f}; "
+              f"{sum(v >= GOOD for v, _ in rv)} good, {sum(BAD <= v < GOOD for v, _ in rv)} weak, {sum(v < BAD for v, _ in rv)} unusable.\n")
+        bad = [(v, n) for v, n in rv if v < GOOD]
+        if bad:
+            print("| Scene | Setup | Overlap | Missed | Kept background | Flagged | Picture |")
+            print("|---|---|---|---|---|---|---|")
+            for v, n in bad[:40]:
+                r = rnd[n]
+                print(f"| {n} | {what.get(n, '')} | {v:.3f} | {r['missed']} | {r['kept']} | {'yes' if r['check'] else 'no'} | [sheet](sheet_{n}.jpg) |")
+            print()
+        print("## Fixed grid\n")
     vals = [r["iou"] for r in res.values()]
     weak = sorted((r["iou"], n) for n, r in res.items() if r["iou"] < GOOD)
     print(f"{len(res)} scenes. Mean overlap {sum(vals) / max(1, len(vals)):.3f}. "
@@ -90,4 +125,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

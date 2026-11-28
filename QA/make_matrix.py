@@ -92,13 +92,15 @@ def real_jacket(w, h):
     return A, F
 
 
-def item(kind, colour, seed, w, h):
-    """Alpha and colours of an item filling about 80% of a w x h frame."""
+def item(kind, colour, seed, w, h, rgb=None, pattern="quatrefoil_jacquard_fabric"):
+    """Alpha and colours of an item filling about 80% of a w x h frame. `colour` names an entry of
+    COLOURS; or pass colour=None with `rgb` for any colour, or with rgb=None for `pattern`."""
+    if colour is not None:
+        rgb = COLOURS[colour]
     if kind == "jacket":
         a, f = real_jacket(w, h)
-        rgb = COLOURS[colour]
         if rgb is None:
-            pat = tile(texture("quatrefoil_jacquard_fabric"), w, h, 0.8)
+            pat = tile(texture(pattern), w, h, 0.8)
             lum = f.mean(axis=2, keepdims=True) / max(1e-3, f[a > 0.5].mean())
             f = np.clip(pat * lum, 0, 1)
         else:
@@ -107,9 +109,8 @@ def item(kind, colour, seed, w, h):
     draw = {"tee": lambda d, s: shirt(d, s, w, h), "trousers": lambda d, s: trousers(d, s, w, h),
             "bag": lambda d, s: bag(d, s, w, h)}[kind]
     a = mask_from_drawing(w, h, draw)
-    rgb = COLOURS[colour]
     tex = tile(texture(FABRIC[kind]), w, h, 0.6)
-    f = tile(texture("quatrefoil_jacquard_fabric"), w, h, 0.8) if rgb is None else tint(tex, rgb)
+    f = tile(texture(pattern), w, h, 0.8) if rgb is None else tint(tex, rgb)
     f = f * shading(a, 0.22) * wrinkles(seed, h, w)
     return a, np.clip(f, 0, 1)
 
@@ -158,8 +159,91 @@ def farthest_colour(bg):
     return max(named, key=lambda k: float(np.sum((np.array(named[k]) - m) ** 2)))
 
 
+# Random setups: any surface a customer might use, in any colour and light. A frozen list of
+# Poly Haven scans (CC0) of indoor fabrics, rugs, floors, tables, tiles and stone, so runs compare.
+ANY_SURFACE = """american_walnut_veneer ash_veneer bamboo_veneer bi_stretch black_oak_veneer
+black_painted_planks book_pattern brown_floor_tiles brown_leather brushed_concrete caban
+cherry_veneer concrete_floor_worn_001 cotton_jersey crepe_georgette crepe_satin curly_teddy_checkered
+curly_teddy_natural dark_paneled_wood dark_wood dark_wooden_planks denim_fabric denim_fabric_04
+diagonal_parquet dirty_carpet distressed_painted_planks fabric_leather_01 fabric_leather_02
+fabric_pattern_05 fabric_pattern_07 faux_fur_geometric fine_grained_wood floor_tiles_06 floral_jacquard
+gingham_check granite_tile granite_tile_02 grey_cartago_01 grey_oak_veneer_01 herringbone_parquet
+hessian_230 hessian_380 interior_tiles jersey_melange jogging_melange kitchen_wood knitted_fleece
+laminate_floor laminate_floor_02 laminate_floor_03 leather_red_02 leather_white linoleum_brown
+long_white_tiles marble_01 marble_mosaic_tiles mixed_stone_tiles oak_veneer_01 old_linoleum_flooring_01
+old_mosaic_floor old_wooden_floor_01 painted_concrete patterned_plaster_wall patterned_slate_tiles
+patterned_terracotta_tiling plank_flooring plastered_wall plywood polar_fleece poly_wool_herringbone
+quatrefoil_jacquard_fabric rectangular_parquet ribbed_corduroy rough_linen rubber_tiles scuba_suede
+slate_floor smooth_concrete_floor square_tiles_02 stretch_poplin tatami_mat terlenka terracotta_floor_tiles
+terrazzo_tiles terry_cloth velour_velvet waffle_pique_cotton white_planks_clean white_stucco wood_floor
+wood_table_001 wool_boucle worn_tile_floor""".split()
+PATTERNS = """book_pattern curly_teddy_checkered fabric_pattern_05 fabric_pattern_07 faux_fur_geometric
+floral_jacquard gingham_check poly_wool_herringbone quatrefoil_jacquard_fabric denim_fabric jersey_melange""".split()
+
+
+def hls_rgb(h, l, s):
+    import colorsys
+    return colorsys.hls_to_rgb(h, l, s)
+
+
+def lighting(rng, h, w):
+    """Uneven room light: brighter on one side, sometimes a warm or cool cast."""
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    ang = rng.uniform(0, 2 * np.pi)
+    g = (np.cos(ang) * (xx / w - 0.5) + np.sin(ang) * (yy / h - 0.5))
+    k = 1 + rng.uniform(0, 0.8) * g
+    cast = np.ones(3, np.float32)
+    if rng.random() < 0.4:
+        t = rng.uniform(-0.08, 0.08)
+        cast = np.array([1 + t, 1, 1 - t], np.float32)
+    return (k[..., None] * cast[None, None, :]) * rng.uniform(0.75, 1.1)
+
+
+def random_scenes(out, n, first_seed=5000):
+    for k in range(n):
+        seed = first_seed + k
+        rng = np.random.default_rng(seed)
+        sid = ANY_SURFACE[rng.integers(len(ANY_SURFACE))]
+        bg = tile(texture(sid), W, H, rng.uniform(0.6, 2.0))
+        recolour = rng.random() < 0.5
+        if recolour:  # any shade: pale pink to near black
+            bg = tint(bg, hls_rgb(rng.random(), rng.uniform(0.05, 0.92), rng.uniform(0, 0.8)), rng.uniform(0.6, 0.95))
+        light = lighting(rng, H, W)
+        bg = np.clip(bg * light, 0, 1)
+        mean = bg.reshape(-1, 3).mean(0)
+        kind = ITEMS[rng.integers(len(ITEMS))]
+        r = rng.random()
+        if r < 0.4:  # deliberately close to the surface colour
+            rgb, how = tuple(np.clip(mean + rng.normal(0, 0.05, 3), 0.03, 0.97)), "close to the surface"
+        elif r < 0.8:
+            rgb, how = hls_rgb(rng.random(), rng.uniform(0.05, 0.93), rng.uniform(0, 1)), "any colour"
+        else:
+            rgb, how = None, "patterned"
+        pattern = PATTERNS[rng.integers(len(PATTERNS))]
+        size = ["normal", "normal", "normal", "small", "closeup"][rng.integers(5)]
+        a, f = item(kind, None, seed, W, H, rgb=rgb, pattern=pattern)
+        if size == "normal" and rng.random() < 0.6:  # not always square to the frame
+            ang = rng.uniform(-25, 25)
+            a = np.clip(ndimage.rotate(a, ang, reshape=False, order=1), 0, 1)
+            f = np.clip(np.stack([ndimage.rotate(f[..., c], ang, reshape=False, order=1) for c in range(3)], 2), 0, 1)
+        a, f = place(a, f, size, seed)
+        if a.max() < 0.5:
+            continue
+        f = np.clip(f * light, 0, 1)  # the same light falls on the item
+        shadow = (rng.uniform(0.1, 0.6), rng.uniform(0.004, 0.02), rng.uniform(0.0, 0.008))
+        img, at = photograph(f, a, bg, seed, shadow=shadow)
+        colour = "patterned" if rgb is None else "#%02x%02x%02x" % tuple(int(255 * c) for c in rgb)
+        save_case(out, f"X_{k:03d}__{kind}_{size}", img, at, f,
+                  {"what": f"{kind} ({colour}, {how}), {size}, on {sid.replace('_', ' ')}"
+                           + (" recoloured" if recolour else ""), "surface": sid, "item": kind, "size": size,
+                   "colour": colour, "how": how})
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
+    if len(sys.argv) > 2 and sys.argv[2] == "--random":  # random setups only: --random N
+        random_scenes(out, int(sys.argv[3]))
+        return
     only = set(sys.argv[2:])  # optional: limit to some surfaces, for a quick local look
     seed = 100
     for si, sname in enumerate(SURFACES):
@@ -179,6 +263,8 @@ def main(out):
             save_case(out, f"M_{sname}__{kind}_{colour}_{size}", img, at, f,
                       {"what": f"{colour} {kind}, {size}, on {sname.replace('_', ' ')}", "surface": sname,
                        "item": kind, "colour": colour, "size": size, "same_as_surface": colour == same})
+    if not only:
+        random_scenes(out, int(os.environ.get("MATRIX_RANDOM", "160")))
 
 
 if __name__ == "__main__":

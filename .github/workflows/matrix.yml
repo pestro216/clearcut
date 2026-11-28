@@ -37,7 +37,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: QA/.texture_cache
-          key: textures-matrix-v1
+          key: textures-matrix-v2
           restore-keys: textures-
 
       - name: Build matrix scenes
@@ -53,7 +53,7 @@ jobs:
             CLEARCUT_MODEL="$GITHUB_WORKSPACE/Clearcut/Model/BiRefNetLite.mlpackage" \
             .build/release/cutbench "$RUNNER_TEMP/matrix" qa_out > qa_out/log.txt 2>&1 || true
           tail -5 qa_out/log.txt
-          python3 QA/matrix_report.py qa_out/report.md > qa_out/matrix.md
+          python3 QA/matrix_report.py qa_out/report.md "$RUNNER_TEMP/matrix" > qa_out/matrix.md
           cat qa_out/matrix.md >> "$GITHUB_STEP_SUMMARY"
           rm -f qa_out/finished_light_*.jpg
 
