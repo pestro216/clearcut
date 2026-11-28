@@ -60,4 +60,5 @@ jobs:
       - name: Publish to the qa-results branch
         if: always()
         run: |
+          mkdir -p qa_out
           QA/publish.sh qa_out "experimental/matrix" "Surface matrix run ${{ github.run_number }}"

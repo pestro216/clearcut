@@ -28,7 +28,9 @@ def texture(pid, res="1k"):
     path = os.path.join(CACHE, f"{pid}_{res}.jpg")
     if not os.path.exists(path):
         files = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.polyhaven.com/files/{pid}", headers=UA)))
-        url = files["Diffuse"][res]["jpg"]["url"]
+        # A few scans come in several colourways ("col1", "col_01", ...) instead of one Diffuse.
+        key = "Diffuse" if "Diffuse" in files else sorted(k for k in files if k.lower().startswith("col"))[0]
+        url = files[key][res]["jpg"]["url"]
         data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300).read()
         open(path, "wb").write(data)
     return np.asarray(Image.open(path).convert("RGB"), dtype=np.float32) / 255.0
