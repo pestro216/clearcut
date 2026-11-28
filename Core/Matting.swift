@@ -402,15 +402,18 @@ public enum Matting {
         let bR = bgEstimate(R), bG = bgEstimate(G), bB = bgEstimate(B)
 
         // Distance from the background, tolerant of shadows (darker, same hue).
-        // `E` is the plain colour distance, with no allowance for shadow. A gap in the item shows
-        // the surface itself, so only `E` decides what looks like a gap: with the shadow allowance,
-        // the lighter folds of a black or grey garment on grey concrete pass as "floor in shadow"
-        // and get cut out as see-through blotches (28 Nov 2026, Columbia close-ups).
+        // `E` is the plain colour distance, with no allowance for shadow, and `deep` marks pixels
+        // that pass as shadow only by being under 55% of the surface's brightness. Indoor shadow on
+        // a floor is rarely that deep, but the lighter folds of a black or grey garment on grey
+        // concrete are, and were cut out as see-through blotches (28 Nov 2026, Columbia
+        // close-ups). So a deep "shadow" must also match the surface's plain colour to count as a
+        // gap; a mild one (narrow gaps in an item's own shadow, like comb teeth) still counts.
         var D = [Float](repeating: 0, count: n)
         var E = [Float](repeating: 0, count: n)
         var shadowLike = [Bool](repeating: false, count: n)
-        D.withUnsafeMutableBufferPointer { dBuf in shadowLike.withUnsafeMutableBufferPointer { sBuf in E.withUnsafeMutableBufferPointer { eBuf in
-            let dp = dBuf, sp = sBuf, ep = eBuf
+        var deep = [Bool](repeating: false, count: n)
+        D.withUnsafeMutableBufferPointer { dBuf in shadowLike.withUnsafeMutableBufferPointer { sBuf in E.withUnsafeMutableBufferPointer { eBuf in deep.withUnsafeMutableBufferPointer { kBuf in
+            let dp = dBuf, sp = sBuf, ep = eBuf, kp = kBuf
             Parallel.forBands(n, grain: 16_384) { range in
                 for i in range {
                     let r = R.data[i], g = G.data[i], b = B.data[i]
@@ -424,13 +427,14 @@ public enum Matting {
                     let chroma = sqrt(cr * cr + cg * cg + cb * cb) * 0.33 * min(1, min(L, Lb) / 0.15)
                     if ratio > 0.35 && ratio < 1.04 && chroma < 0.06 {
                         sp[i] = true
+                        kp[i] = ratio < 0.55
                         dp[i] = chroma
                     } else {
                         dp[i] = euclid
                     }
                 }
             }
-        } } }
+        } } } }
 
         // Background noise level (robust).
         var bgD: [Float] = [], bgE: [Float] = []
@@ -450,10 +454,14 @@ public enum Matting {
         // Distance from the background in noise units, lightly smoothed. Made once: the carving
         // below and the "background left inside" check after the guided filter both use it.
         let zMap: Plane? = separation >= 8 ? Plane(width: w, height: h, data: D).map { $0 / noise }.boxBlurred(radius: 1) : nil
-        // Looks like the surface on both measures: never more than the shadow-tolerant map alone.
+        // Where the only likeness is a deep shadow, the plain colour must match too. Never more
+        // than the shadow-tolerant map alone.
         let matchMap: Plane? = zMap.map { zm in
             let e = Plane(width: w, height: h, data: E).map { $0 / noiseE }.boxBlurred(radius: 1)
-            return Plane(width: w, height: h, data: zip(zm.data, e.data).map { max($0, $1) })
+            let k = Plane(width: w, height: h, data: deep.map { $0 ? 1 : 0 }).boxBlurred(radius: 1)
+            var out = zm.data
+            for i in 0..<n where k.data[i] >= 0.5 { out[i] = max(out[i], e.data[i]) }
+            return Plane(width: w, height: h, data: out)
         }
         if let zMap, let matchMap { zOut = (zMap, matchMap) }
         guard separation >= 6 else {
