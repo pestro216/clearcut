@@ -1,0 +1,63 @@
+name: Surface matrix
+
+# Every item colour on every surface, plus small items and close-ups (QA/make_matrix.py).
+# Runs the app's own method only and publishes a surface-by-colour table to
+# experimental/matrix on qa-results. A map of weak spots, not a pass/fail gate (yet).
+on:
+  push:
+    branches: [experimental-cutout]
+    paths: ['Core/**', 'QA/make_matrix.py', 'QA/make_testset.py', 'QA/matrix_report.py', 'QA/cutbench/**', '.github/workflows/matrix.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  matrix:
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Xcode 26.6
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+
+      - name: Cutout model cache
+        uses: actions/cache@v4
+        with:
+          path: Clearcut/Model
+          key: birefnet-lite-fp16-r1-db2e2a42
+
+      - name: Fetch cutout model (verified)
+        run: tools/fetch_model.sh Clearcut/Model/BiRefNetLite.mlpackage
+
+      - uses: actions/cache@v4
+        with:
+          path: QA/.texture_cache
+          key: textures-matrix-v1
+          restore-keys: textures-
+
+      - name: Build matrix scenes
+        run: |
+          python3 -m pip install --quiet --break-system-packages numpy pillow scipy 2>/dev/null || python3 -m pip install --quiet numpy pillow scipy
+          python3 QA/make_matrix.py "$RUNNER_TEMP/matrix"
+
+      - name: Benchmark
+        run: |
+          swift build -c release --product cutbench 2>&1 | tail -20
+          mkdir -p qa_out
+          CUTBENCH_SHIPPING_ONLY=1 CUTBENCH_SHEET_BELOW=0.95 \
+            CLEARCUT_MODEL="$GITHUB_WORKSPACE/Clearcut/Model/BiRefNetLite.mlpackage" \
+            .build/release/cutbench "$RUNNER_TEMP/matrix" qa_out > qa_out/log.txt 2>&1 || true
+          tail -5 qa_out/log.txt
+          python3 QA/matrix_report.py qa_out/report.md > qa_out/matrix.md
+          cat qa_out/matrix.md >> "$GITHUB_STEP_SUMMARY"
+          rm -f qa_out/finished_light_*.jpg
+
+      - name: Publish to the qa-results branch
+        if: always()
+        run: |
+          QA/publish.sh qa_out "experimental/matrix" "Surface matrix run ${{ github.run_number }}"

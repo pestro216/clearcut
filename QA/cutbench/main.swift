@@ -136,7 +136,7 @@ func runNew(_ cg: CGImage, _ photo: RGBAImage, zoom: Bool = true, colour: Bool =
     return Output(alpha: m.alpha, fg: fg, seconds: Date().timeIntervalSince(start), confidence: conf, notes: notes)
 }
 
-let methods: [(String, (CGImage, RGBAImage) throws -> Output?)] = [
+let allMethods: [(String, (CGImage, RGBAImage) throws -> Output?)] = [
     ("Apple model only", runModelOnly),
     ("previous app", { try runNew($0, $1, useNetwork: false) }),
     ("BiRefNet only", runNetworkOnly),
@@ -147,6 +147,12 @@ let methods: [(String, (CGImage, RGBAImage) throws -> Output?)] = [
     ("new", { try runNew($0, $1) }),
 ]
 let shipping = "new"
+// The surface-and-colour matrix (QA/make_matrix.py) runs only the shipping method, skips the
+// regression baseline (its scenes are not in it) and draws sheets only for weak results.
+let env = ProcessInfo.processInfo.environment
+let shippingOnly = env["CUTBENCH_SHIPPING_ONLY"] == "1"
+let methods = shippingOnly ? allMethods.filter { $0.0 == shipping } : allMethods
+let sheetBelow = env["CUTBENCH_SHEET_BELOW"].flatMap(Double.init)
 
 var results: [String: [String: MatteScores]] = [:]
 var timings: [String: [String: Double]] = [:]
@@ -204,7 +210,8 @@ for name in cases {
     }
 
     // Contact sheet: truth, previous, new on the green test backdrop + a zoom on the worst edge spot of "new".
-    guard let new = outputs[shipping], let prev = outputs["previous app"] else { continue }
+    guard let new = outputs[shipping], let prev = outputs["previous app"] ?? (shippingOnly ? new : nil) else { continue }
+    if let sheetBelow, let s = results[name]?[shipping], s.iou >= sheetBelow { continue }
     let truthC = flat(refFG, ref, on: testBackdrop), prevC = flat(prev.fg, prev.alpha, on: testBackdrop), newC = flat(new.fg, new.alpha, on: testBackdrop)
     var worst = 0, wx = photo.width / 2, wy = photo.height / 2
     let band = 6
@@ -343,7 +350,7 @@ try? enc.encode(candidate).write(to: outDir.appendingPathComponent("baseline_can
 var failures: [String] = []
 let baselineURL = testset.deletingLastPathComponent().appendingPathComponent("baseline.json")
 let repoBaseline = URL(fileURLWithPath: "QA/baseline.json")
-if let data = (try? Data(contentsOf: repoBaseline)) ?? (try? Data(contentsOf: baselineURL)),
+if !shippingOnly, let data = (try? Data(contentsOf: repoBaseline)) ?? (try? Data(contentsOf: baselineURL)),
    let base = try? JSONDecoder().decode([String: MatteScores].self, from: data) {
     for (name, b) in base {
         guard let s = candidate[name] else { failures.append("\(name): no result"); continue }
