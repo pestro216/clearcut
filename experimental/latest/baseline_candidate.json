@@ -55,26 +55,26 @@
     "missedItem" : 0.00030509038687926435
   },
   "07_reflective_bottle" : {
-    "bandMAE" : 0.10702073867298682,
-    "boundaryF" : 0.9750918198578261,
-    "connectivity" : 4.547717104077339,
-    "edgeDeltaE" : 5.620955230999981,
-    "edgeDeltaE95" : 17.14355596670093,
-    "gradient" : 1.4549125616616236,
-    "iou" : 0.9955726328513556,
-    "keptBackground" : 0.004030911780546829,
-    "missedItem" : 0.00041430169449393047
+    "bandMAE" : 0.270715665899248,
+    "boundaryF" : 0.3560679788975386,
+    "connectivity" : 194.29957747215033,
+    "edgeDeltaE" : 12.59187541125344,
+    "edgeDeltaE95" : 47.08543188505236,
+    "gradient" : 6.056313745401372,
+    "iou" : 0.5351407065909993,
+    "keptBackground" : 0.00015597240263300912,
+    "missedItem" : 0.4647758262272469
   },
   "08_fuzzy_knit_edge" : {
-    "bandMAE" : 0.04687085960042194,
-    "boundaryF" : 0.9979157227004984,
-    "connectivity" : 1.2612882199287414,
-    "edgeDeltaE" : 3.563159318173996,
-    "edgeDeltaE95" : 13.144933668834986,
-    "gradient" : 0.2877411584093984,
-    "iou" : 0.9985171201206331,
-    "keptBackground" : 0.0002474532931909102,
-    "missedItem" : 0.0012357935296855576
+    "bandMAE" : 0.057492455379936906,
+    "boundaryF" : 1,
+    "connectivity" : 1.7105997968912126,
+    "edgeDeltaE" : 3.0931785437903168,
+    "edgeDeltaE95" : 10.441903417589279,
+    "gradient" : 0.2191156729645774,
+    "iou" : 0.997952868855477,
+    "keptBackground" : 0.0001222537103264616,
+    "missedItem" : 0.0019251277035745218
   },
   "09_sunglasses_gaps" : {
     "bandMAE" : 0.13839267626893698,
@@ -88,15 +88,15 @@
     "missedItem" : 0.02306144332319805
   },
   "10_comb_narrow_teeth" : {
-    "bandMAE" : 0.06886512856394418,
-    "boundaryF" : 0.9636907808815703,
-    "connectivity" : 29.85781912827492,
-    "edgeDeltaE" : 5.047227099769178,
-    "edgeDeltaE95" : 11.764784627552832,
-    "gradient" : 4.565317684933579,
-    "iou" : 0.9520223886517353,
-    "keptBackground" : 0.017710729335048865,
-    "missedItem" : 0.031116600501947148
+    "bandMAE" : 0.19413272263512638,
+    "boundaryF" : 0.8783380554501139,
+    "connectivity" : 109.6820835788846,
+    "edgeDeltaE" : 11.593843290887083,
+    "edgeDeltaE95" : 46.64495280731156,
+    "gradient" : 12.048887786858852,
+    "iou" : 0.8318985273010168,
+    "keptBackground" : 0.1393822373924859,
+    "missedItem" : 0.05214959468025348
   },
   "11_red_shirt_24mp" : {
     "bandMAE" : 0.05519308159949863,
@@ -110,15 +110,15 @@
     "missedItem" : 3.989073130879894e-06
   },
   "12_striped_shirt_on_carpet" : {
-    "bandMAE" : 0.10257732421077047,
-    "boundaryF" : 0.9187628170704871,
-    "connectivity" : 23.427412114858626,
-    "edgeDeltaE" : 8.622441849773786,
-    "edgeDeltaE95" : 30.205804420000153,
-    "gradient" : 6.398779088291206,
-    "iou" : 0.9976259014473149,
-    "keptBackground" : 0.0011368956778832313,
-    "missedItem" : 0.0012399019771852527
+    "bandMAE" : 0.10917271816581779,
+    "boundaryF" : 0.7688037763430612,
+    "connectivity" : 85.81000222504139,
+    "edgeDeltaE" : 9.085639130694409,
+    "edgeDeltaE95" : 33.38547438811869,
+    "gradient" : 9.820272868425556,
+    "iou" : 0.9885135810713502,
+    "keptBackground" : 0.001126640964579761,
+    "missedItem" : 0.010372719034171307
   },
   "13_leather_vest_cropped_lining" : {
     "bandMAE" : 0.3895012067238452,
@@ -132,48 +132,48 @@
     "missedItem" : 3.245015898955397e-06
   },
   "15_shirt_cut_off_by_frame" : {
-    "bandMAE" : 0.07956830193010019,
-    "boundaryF" : 0.9849031398815637,
-    "connectivity" : 5.371195521712303,
-    "edgeDeltaE" : 7.214812109550142,
-    "edgeDeltaE95" : 22.09585283878503,
-    "gradient" : 1.0893230889691234,
-    "iou" : 0.999628939243314,
-    "keptBackground" : 0.00022211271030670327,
-    "missedItem" : 0.00014903046368965896
+    "bandMAE" : 0.08247749206211817,
+    "boundaryF" : 0.6453688981071185,
+    "connectivity" : 89.03746799767018,
+    "edgeDeltaE" : 7.406456389528524,
+    "edgeDeltaE95" : 22.797868806902482,
+    "gradient" : 5.1817595392707965,
+    "iou" : 0.9881669020535536,
+    "keptBackground" : 0.00022340239701170992,
+    "missedItem" : 0.011612339091880003
   },
   "R_columbia_anorak_arms_out_concrete" : {
-    "bandMAE" : 0.22896103191139847,
-    "boundaryF" : 0.6065173206986352,
-    "connectivity" : 32.7564808062315,
-    "edgeDeltaE" : 13.104365522044311,
-    "edgeDeltaE95" : 41.86521637256082,
-    "gradient" : 12.541537820089111,
-    "iou" : 0.9888761513318787,
+    "bandMAE" : 0.2294282351271666,
+    "boundaryF" : 0.5978028332236818,
+    "connectivity" : 34.54960629373789,
+    "edgeDeltaE" : 13.115939559587414,
+    "edgeDeltaE95" : 41.86448417654976,
+    "gradient" : 12.706707832422659,
+    "iou" : 0.9880228338225795,
     "keptBackground" : 0.010783740507076459,
-    "missedItem" : 0.0004600648585218843
+    "missedItem" : 0.0013225843224114917
   },
   "R_columbia_anorak_front_concrete" : {
-    "bandMAE" : 0.20758579675997604,
-    "boundaryF" : 0.6910421354371236,
-    "connectivity" : 41.700380551993845,
-    "edgeDeltaE" : 12.856259906646962,
-    "edgeDeltaE95" : 42.87976586358049,
-    "gradient" : 11.992229799262176,
-    "iou" : 0.9865283485539632,
-    "keptBackground" : 0.006993025195491235,
-    "missedItem" : 0.0065728338485325465
+    "bandMAE" : 0.1987521595904692,
+    "boundaryF" : 0.7332468115325657,
+    "connectivity" : 29.91370993924141,
+    "edgeDeltaE" : 12.486679978101,
+    "edgeDeltaE95" : 42.89934821186719,
+    "gradient" : 10.483596363712358,
+    "iou" : 0.9912804187643587,
+    "keptBackground" : 0.007243652600668365,
+    "missedItem" : 0.0015390902522672669
   },
   "R_columbia_cuff_closeup_tape" : {
-    "bandMAE" : 0.3032942926709645,
-    "boundaryF" : 0.35264425622055084,
-    "connectivity" : 212.38482171541452,
-    "edgeDeltaE" : 15.117967460973357,
-    "edgeDeltaE95" : 43.156865895992624,
-    "gradient" : 20.053174220722465,
-    "iou" : 0.9325880113556306,
-    "keptBackground" : 0.017977822062525607,
-    "missedItem" : 0.05064608731857328
+    "bandMAE" : 0.25556917628779985,
+    "boundaryF" : 0.5463148221671303,
+    "connectivity" : 70.29157135152816,
+    "edgeDeltaE" : 13.510764119421125,
+    "edgeDeltaE95" : 43.16648971627982,
+    "gradient" : 15.138562170049108,
+    "iou" : 0.9797326979660133,
+    "keptBackground" : 0.020338519341448466,
+    "missedItem" : 0.0003409896069555239
   },
   "R_columbia_hem_closeup_tape" : {
     "bandMAE" : 0.1654852647212971,
@@ -187,15 +187,15 @@
     "missedItem" : 0.0004061298585155555
   },
   "R_columbia_side_closeup_tape" : {
-    "bandMAE" : 0.19474370153076276,
-    "boundaryF" : 0.30672117399118115,
-    "connectivity" : 183.0800223812461,
-    "edgeDeltaE" : 12.141804452759558,
-    "edgeDeltaE95" : 37.56866540376156,
-    "gradient" : 11.682547910208832,
-    "iou" : 0.9629485142642092,
-    "keptBackground" : 0.0032240957509880705,
-    "missedItem" : 0.03394684752253121
+    "bandMAE" : 0.19243225108329085,
+    "boundaryF" : 0.7078882959225727,
+    "connectivity" : 40.079237143576144,
+    "edgeDeltaE" : 11.955868444733458,
+    "edgeDeltaE95" : 36.64047939369754,
+    "gradient" : 8.464354474519125,
+    "iou" : 0.995246086497977,
+    "keptBackground" : 0.0033722547840697274,
+    "missedItem" : 0.0013976901255035527
   },
   "R_michigan_cuff_tape" : {
     "bandMAE" : 0.15569045460290235,
