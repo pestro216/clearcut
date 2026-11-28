@@ -77,7 +77,11 @@ public final class CutoutNetwork: @unchecked Sendable {
     /// first photo must never crash, so the CPU is used everywhere. To revisit: measure peak
     /// memory of a Neural Engine load on a phone with more memory, and only try it where headroom
     /// clearly allows.
-    public static let useAcceleration = false
+    /// Experimental branch (28 Nov 2026): on again, to see whether the iPhone 11 copes now that
+    /// the rest of the pipeline holds less (one network pass per photo, Apple's finder unloaded
+    /// before the network). The guard below still applies: a crash during the check means the
+    /// CPU from the next launch on. `main` keeps it off.
+    public static let useAcceleration = true
 
     /// The model bundled with the app, if present.
     public static func bundled() -> CutoutNetwork? {
@@ -108,12 +112,30 @@ public final class CutoutNetwork: @unchecked Sendable {
     static let fastOptions: [(units: MLComputeUnits, name: String)] = [(.cpuAndNeuralEngine, "ane")]
 
     private static func trustKey(_ name: String) -> String {
-        "network.fast.v3." + name + "." + ProcessInfo.processInfo.operatingSystemVersionString
+        // v4 (28 Nov 2026): ignores the verdict stored by the 26 Nov crashes, for one more try.
+        "network.fast.v4." + name + "." + ProcessInfo.processInfo.operatingSystemVersionString
     }
 
     /// nil: not checked yet on this iOS version. true/false: the verdict.
     static func trust(_ name: String) -> Bool? { UserDefaults.standard.object(forKey: trustKey(name)) as? Bool }
     static func setTrust(_ name: String, _ ok: Bool) { UserDefaults.standard.set(ok, forKey: trustKey(name)) }
+
+    /// Whether the Neural Engine is in use, in plain words, for the About screen.
+    public static var hardwareStatus: String {
+        guard useAcceleration, let fast = fastOptions.first else { return "Off. The cutout network runs on the main processor." }
+        let state: String
+        switch trust(fast.name) {
+        case nil: state = "Not tried yet. The first photo of the next batch checks it, which can take a minute or two."
+        case true?: state = "In use. It passed its check against the main processor."
+        case false?: state = "Not used. It failed its check, or the app closed during it, so photos use the main processor."
+        }
+        guard let last = lastPass else { return state }
+        return state + String(format: "\nLast photo's network pass: %.1f s on the %@.", last.seconds,
+                              last.accelerated ? "Neural Engine" : "main processor")
+    }
+
+    /// The most recent prediction in this app session, for the About screen.
+    nonisolated(unsafe) public private(set) static var lastPass: (seconds: Double, accelerated: Bool)?
 
     /// The fast hardware to use or check next, or nil when every option has failed its check.
     static var fastCandidate: (units: MLComputeUnits, name: String)? {
@@ -206,13 +228,19 @@ public final class CutoutNetwork: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         let started = Date()
-        defer { lastSeconds = Date().timeIntervalSince(started) }
+        defer {
+            lastSeconds = Date().timeIntervalSince(started)
+            CutoutNetwork.lastPass = (lastSeconds, lastRunAccelerated)
+        }
         runCount += 1
         if accelerate, let fast = CutoutNetwork.fastCandidate {
             let checking = CutoutNetwork.trust(fast.name) == nil
             // Marked as failed until it passes: if iOS closes the app during the check, this
             // hardware is not tried again on the next launch.
-            if checking { CutoutNetwork.setTrust(fast.name, false) }
+            if checking {
+                CutoutNetwork.setTrust(fast.name, false)
+                Diagnostics.note("loading the fast copy (\(fast.name)) for its check")
+            }
             let out = try? run(try loaded(fast.units), provider)
             if checking {
                 // First photo on this iOS version: check against the CPU. `loaded` unloads the

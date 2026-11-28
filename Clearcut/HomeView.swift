@@ -252,6 +252,8 @@ struct AboutView: View {
                     section("Surfaces", "Surface photos from Poly Haven (polyhaven.com), CC0.")
                     #if !PERSONAL
                     UnlockSection()
+                    #else
+                    section("Neural Engine", CutoutNetwork.hardwareStatus)
                     #endif
                     CrashReportsSection()
                     section("Licences", Licences.text)
