@@ -1,0 +1,2382 @@
+{
+  "scores" : {
+    "01_navy_shirt_on_white" : {
+      "Apple model only" : {
+        "bandMAE" : 0.22109212615231066,
+        "boundaryF" : 0.9168873429215392,
+        "connectivity" : 32.36166395103931,
+        "edgeDeltaE" : 24.280802248287596,
+        "edgeDeltaE95" : 46.612611837371006,
+        "gradient" : 10.630037251257644,
+        "iou" : 0.9969064587424992,
+        "keptBackground" : 0.0017406638286533442,
+        "missedItem" : 0.0013582622442168965
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.08245078490819417,
+        "boundaryF" : 0.9974955253829804,
+        "connectivity" : 10.834303126990795,
+        "edgeDeltaE" : 10.292210055520174,
+        "edgeDeltaE95" : 39.906151182876684,
+        "gradient" : 4.054631564872253,
+        "iou" : 0.9977956146693454,
+        "keptBackground" : 0.0001582130508472405,
+        "missedItem" : 0.002046521042335763
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.07016689100089049,
+        "boundaryF" : 1,
+        "connectivity" : 5.096703825175762,
+        "edgeDeltaE" : 4.963697645852245,
+        "edgeDeltaE95" : 12.282803764668332,
+        "gradient" : 0.9995062518991776,
+        "iou" : 0.998855385765068,
+        "keptBackground" : 0.0011440020599723544,
+        "missedItem" : 1.9216160021932046e-06
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.04176441956005905,
+        "boundaryF" : 1,
+        "connectivity" : 4.193015359222889,
+        "edgeDeltaE" : 2.755284724179525,
+        "edgeDeltaE95" : 10.93725445762104,
+        "gradient" : 0.7520574006416114,
+        "iou" : 0.998855385765068,
+        "keptBackground" : 0.0011440020599723544,
+        "missedItem" : 1.9216160021932046e-06
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.07396035584771361,
+        "boundaryF" : 1,
+        "connectivity" : 7.034995991885662,
+        "edgeDeltaE" : 4.1623633082388345,
+        "edgeDeltaE95" : 9.264802229818374,
+        "gradient" : 1.3092514263923922,
+        "iou" : 0.998732060852123,
+        "keptBackground" : 0.0012685868307812137,
+        "missedItem" : 9.608080010966023e-07
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.04627252734919907,
+        "boundaryF" : 1,
+        "connectivity" : 4.971540855050087,
+        "edgeDeltaE" : 2.9534517866289938,
+        "edgeDeltaE95" : 11.533201599216893,
+        "gradient" : 0.9265736771626283,
+        "iou" : 0.9987956366539747,
+        "keptBackground" : 0.0012045329640414403,
+        "missedItem" : 1.2810773347954697e-06
+      },
+      "new" : {
+        "bandMAE" : 0.07110599897476819,
+        "boundaryF" : 1,
+        "connectivity" : 5.982258741438389,
+        "edgeDeltaE" : 4.323446588314683,
+        "edgeDeltaE95" : 8.710380064824026,
+        "gradient" : 1.1173215850134919,
+        "iou" : 0.9987956366539747,
+        "keptBackground" : 0.0012045329640414403,
+        "missedItem" : 1.2810773347954697e-06
+      },
+      "previous app" : {
+        "bandMAE" : 0.08588266978512513,
+        "boundaryF" : 1,
+        "connectivity" : 8.640076313436031,
+        "edgeDeltaE" : 4.692823182273361,
+        "edgeDeltaE95" : 9.442208126456231,
+        "gradient" : 1.2675206011144733,
+        "iou" : 0.9987796635326037,
+        "keptBackground" : 0.001221827508061179,
+        "missedItem" : 0
+      }
+    },
+    "02_white_on_white" : {
+      "Apple model only" : {
+        "bandMAE" : 0.18511867563771126,
+        "boundaryF" : 0.692890193546237,
+        "connectivity" : 8.680584049582482,
+        "edgeDeltaE" : 11.479179641820638,
+        "edgeDeltaE95" : 33.776483676492624,
+        "gradient" : 3.9192753903927002,
+        "iou" : 0.9901747976693644,
+        "keptBackground" : 0.00989413757537076,
+        "missedItem" : 2.827665882999265e-05
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.062299542610636686,
+        "boundaryF" : 0.9794786980003021,
+        "connectivity" : 2.8816528345942496,
+        "edgeDeltaE" : 4.0161880409914055,
+        "edgeDeltaE95" : 18.43867313929731,
+        "gradient" : 1.3112934765733202,
+        "iou" : 0.9967529368106713,
+        "keptBackground" : 0.0014636537213429527,
+        "missedItem" : 0.0017881620441062018
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.11396468140390666,
+        "boundaryF" : 0.9990810231275847,
+        "connectivity" : 4.480842654049397,
+        "edgeDeltaE" : 7.938671810265074,
+        "edgeDeltaE95" : 19.062000283631427,
+        "gradient" : 1.4783126847846209,
+        "iou" : 0.9981297085496152,
+        "keptBackground" : 4.03952268999895e-06,
+        "missedItem" : 0.0018662594827795148
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.08009760557521646,
+        "boundaryF" : 0.9990810231275847,
+        "connectivity" : 3.073101735472679,
+        "edgeDeltaE" : 5.9784763116726385,
+        "edgeDeltaE95" : 18.9899667756552,
+        "gradient" : 1.1509763500518853,
+        "iou" : 0.9981297085496152,
+        "keptBackground" : 4.03952268999895e-06,
+        "missedItem" : 0.0018662594827795148
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.17874091887999163,
+        "boundaryF" : 0.9893227805570074,
+        "connectivity" : 10.974030005455017,
+        "edgeDeltaE" : 10.395304062986515,
+        "edgeDeltaE95" : 21.014556808213907,
+        "gradient" : 2.0757620820177562,
+        "iou" : 0.9970471089136108,
+        "keptBackground" : 0,
+        "missedItem" : 0.002952891086389232
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.131322781685888,
+        "boundaryF" : 0.9974168059565415,
+        "connectivity" : 5.599764115273953,
+        "edgeDeltaE" : 8.608171327490382,
+        "edgeDeltaE95" : 20.34801324207825,
+        "gradient" : 1.726353062900528,
+        "iou" : 0.997593790984324,
+        "keptBackground" : 0,
+        "missedItem" : 0.002406209015676041
+      },
+      "new" : {
+        "bandMAE" : 0.17043601533862884,
+        "boundaryF" : 0.9974168059565415,
+        "connectivity" : 8.500489204108716,
+        "edgeDeltaE" : 10.465980638028062,
+        "edgeDeltaE95" : 21.079851159371717,
+        "gradient" : 2.0479115455451407,
+        "iou" : 0.997593790984324,
+        "keptBackground" : 0,
+        "missedItem" : 0.002406209015676041
+      },
+      "previous app" : {
+        "bandMAE" : 0.15242080793286417,
+        "boundaryF" : 0.9987651824061177,
+        "connectivity" : 8.29018332105875,
+        "edgeDeltaE" : 9.38983020399412,
+        "edgeDeltaE95" : 20.860615381780608,
+        "gradient" : 1.6667702894448757,
+        "iou" : 0.997888903549281,
+        "keptBackground" : 0.00010772060506663866,
+        "missedItem" : 0.002003603254239479
+      }
+    },
+    "03_black_on_dark_wood" : {
+      "Apple model only" : {
+        "bandMAE" : 0.15518832243210676,
+        "boundaryF" : 1,
+        "connectivity" : 6.7192131472229955,
+        "edgeDeltaE" : 13.721853466391165,
+        "edgeDeltaE95" : 39.95642978471024,
+        "gradient" : 2.578298937564313,
+        "iou" : 0.9946104058760312,
+        "keptBackground" : 0.0017759775161570242,
+        "missedItem" : 0.0036231884057971015
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.059273742668325344,
+        "boundaryF" : 1,
+        "connectivity" : 2.468446868300438,
+        "edgeDeltaE" : 5.466573387900656,
+        "edgeDeltaE95" : 26.814869119806954,
+        "gradient" : 0.870777297174999,
+        "iou" : 0.9974476625152744,
+        "keptBackground" : 0.00028655243423864475,
+        "missedItem" : 0.0022665164290062295
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.06778324543793117,
+        "boundaryF" : 1,
+        "connectivity" : 2.409681986451149,
+        "edgeDeltaE" : 7.939410656282804,
+        "edgeDeltaE95" : 25.56175181672799,
+        "gradient" : 0.5465467593764586,
+        "iou" : 0.99960340071744,
+        "keptBackground" : 0.00010361217961171336,
+        "missedItem" : 0.00029302819546437686
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.04077909257036381,
+        "boundaryF" : 1,
+        "connectivity" : 1.610113576054573,
+        "edgeDeltaE" : 3.9450995795041623,
+        "edgeDeltaE95" : 19.61585290075338,
+        "gradient" : 0.37164167936268505,
+        "iou" : 0.99960340071744,
+        "keptBackground" : 0.00010361217961171336,
+        "missedItem" : 0.00029302819546437686
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.07299210500756226,
+        "boundaryF" : 1,
+        "connectivity" : 2.5259094533920288,
+        "edgeDeltaE" : 8.088479051496856,
+        "edgeDeltaE95" : 23.503905546213904,
+        "gradient" : 0.5671114296093558,
+        "iou" : 0.9995160418372929,
+        "keptBackground" : 0.00021693800106202483,
+        "missedItem" : 0.0002671251505614485
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.05124839957338981,
+        "boundaryF" : 1,
+        "connectivity" : 1.8633076257705687,
+        "edgeDeltaE" : 5.204882368213214,
+        "edgeDeltaE95" : 21.61148096596037,
+        "gradient" : 0.4378184468488446,
+        "iou" : 0.9995564821589283,
+        "keptBackground" : 0.00016189403064330212,
+        "missedItem" : 0.0002816956133193457
+      },
+      "new" : {
+        "bandMAE" : 0.08882699533211114,
+        "boundaryF" : 1,
+        "connectivity" : 3.2221759116053583,
+        "edgeDeltaE" : 10.143214526054024,
+        "edgeDeltaE95" : 27.058046599973615,
+        "gradient" : 0.7089093322923683,
+        "iou" : 0.9995564821589283,
+        "keptBackground" : 0.00016189403064330212,
+        "missedItem" : 0.0002816956133193457
+      },
+      "previous app" : {
+        "bandMAE" : 0.09974072420803301,
+        "boundaryF" : 0.9969184085761755,
+        "connectivity" : 3.3446564540863037,
+        "edgeDeltaE" : 9.398086062296509,
+        "edgeDeltaE95" : 25.137758755273754,
+        "gradient" : 0.9054709543433096,
+        "iou" : 0.9987078745263689,
+        "keptBackground" : 0.0010895468262294233,
+        "missedItem" : 0.00020398647861056068
+      }
+    },
+    "04_watch_thin_straps" : {
+      "Apple model only" : {
+        "bandMAE" : 0.15918438939801427,
+        "boundaryF" : 0.9966998702994903,
+        "connectivity" : 8.291887391030789,
+        "edgeDeltaE" : 14.563306544075983,
+        "edgeDeltaE95" : 32.95781170317951,
+        "gradient" : 3.1989958671089465,
+        "iou" : 0.9872820488864493,
+        "keptBackground" : 0.003672721447521108,
+        "missedItem" : 0.009091939157852787
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.040106626864067296,
+        "boundaryF" : 1,
+        "connectivity" : 2.00546838760376,
+        "edgeDeltaE" : 5.721471423299213,
+        "edgeDeltaE95" : 20.231182354219285,
+        "gradient" : 0.41069579221573393,
+        "iou" : 0.9974519857342418,
+        "keptBackground" : 0.0013167097104410783,
+        "missedItem" : 0.0012346595504432662
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.01293696085134584,
+        "boundaryF" : 1,
+        "connectivity" : 0.24303136950731277,
+        "edgeDeltaE" : 2.199645825635954,
+        "edgeDeltaE95" : 6.66710009107542,
+        "gradient" : 0.0612028619811757,
+        "iou" : 0.9986850217342105,
+        "keptBackground" : 0.0013167097104410783,
+        "missedItem" : 0
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.013387346885878632,
+        "boundaryF" : 1,
+        "connectivity" : 0.6054940204024315,
+        "edgeDeltaE" : 2.4666610068370667,
+        "edgeDeltaE95" : 9.233079217516988,
+        "gradient" : 0.0690017428547779,
+        "iou" : 0.9986850217342105,
+        "keptBackground" : 0.0013167097104410783,
+        "missedItem" : 0
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.02044493403225968,
+        "boundaryF" : 1,
+        "connectivity" : 0.624823505282402,
+        "edgeDeltaE" : 2.4252774521685656,
+        "edgeDeltaE95" : 7.028579633071418,
+        "gradient" : 0.1256662744075077,
+        "iou" : 0.998299379429512,
+        "keptBackground" : 0.0017035176075736204,
+        "missedItem" : 0
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.015521224823592049,
+        "boundaryF" : 1,
+        "connectivity" : 0.7087273479104043,
+        "edgeDeltaE" : 2.576916288802507,
+        "edgeDeltaE95" : 9.869370139470732,
+        "gradient" : 0.09544900526880579,
+        "iou" : 0.9984551586388231,
+        "keptBackground" : 0.001547231588530169,
+        "missedItem" : 0
+      },
+      "new" : {
+        "bandMAE" : 0.017325375793405998,
+        "boundaryF" : 1,
+        "connectivity" : 0.3945705778002739,
+        "edgeDeltaE" : 2.36539872304993,
+        "edgeDeltaE95" : 7.045268444615881,
+        "gradient" : 0.09569383078474444,
+        "iou" : 0.9984551586388231,
+        "keptBackground" : 0.001547231588530169,
+        "missedItem" : 0
+      },
+      "previous app" : {
+        "bandMAE" : 0.038447639178738474,
+        "boundaryF" : 1,
+        "connectivity" : 1.299564628124237,
+        "edgeDeltaE" : 3.3253625161901863,
+        "edgeDeltaE95" : 8.61469522706514,
+        "gradient" : 0.29076902059183013,
+        "iou" : 0.997956820282068,
+        "keptBackground" : 0.002039532548517041,
+        "missedItem" : 7.814300952172571e-06
+      }
+    },
+    "05_fine_chain_on_marble" : {
+      "BiRefNet only" : {
+        "bandMAE" : 0.7402538685377037,
+        "boundaryF" : 0,
+        "connectivity" : 4287.495678678095,
+        "edgeDeltaE" : 25.729550768333365,
+        "edgeDeltaE95" : 35.87597075056791,
+        "gradient" : 11.299416514271236,
+        "iou" : 0.0048157517047575545,
+        "keptBackground" : 206.6519017814155,
+        "missedItem" : 0
+      }
+    },
+    "06_mug_handle_gap" : {
+      "Apple model only" : {
+        "bandMAE" : 0.14334960306572272,
+        "boundaryF" : 0.9902282030990202,
+        "connectivity" : 8.977181562900544,
+        "edgeDeltaE" : 8.348061514461303,
+        "edgeDeltaE95" : 24.61146972519607,
+        "gradient" : 3.300394963780056,
+        "iou" : 0.9967861142906375,
+        "keptBackground" : 0.0015470239819534413,
+        "missedItem" : 0.0016718336856767768
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.06103220462442302,
+        "boundaryF" : 0.9983285604774879,
+        "connectivity" : 3.7540744428634643,
+        "edgeDeltaE" : 3.0928576372703285,
+        "edgeDeltaE95" : 13.812404060579691,
+        "gradient" : 1.655637622774347,
+        "iou" : 0.9941268292384027,
+        "keptBackground" : 0.005872219517155941,
+        "missedItem" : 3.543979241526808e-05
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.017494412766801196,
+        "boundaryF" : 1,
+        "connectivity" : 0.22059408968687058,
+        "edgeDeltaE" : 1.418055845563638,
+        "edgeDeltaE95" : 4.719639969394929,
+        "gradient" : 0.06100509678342581,
+        "iou" : 0.9997349842377253,
+        "keptBackground" : 4.622581619382793e-05,
+        "missedItem" : 0.00021880219665078554
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.014739699418660426,
+        "boundaryF" : 1,
+        "connectivity" : 0.593217534840107,
+        "edgeDeltaE" : 1.336269088000172,
+        "edgeDeltaE95" : 5.863618667263035,
+        "gradient" : 0.05140307531340617,
+        "iou" : 0.9997349842377253,
+        "keptBackground" : 4.622581619382793e-05,
+        "missedItem" : 0.00021880219665078554
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.023796860250439693,
+        "boundaryF" : 1,
+        "connectivity" : 0.5749391837716102,
+        "edgeDeltaE" : 1.725651325291924,
+        "edgeDeltaE95" : 6.16031918074843,
+        "gradient" : 0.18384953429114462,
+        "iou" : 0.9995808898079181,
+        "keptBackground" : 9.245163238765586e-06,
+        "missedItem" : 0.0004098689035852743
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.01594342952880658,
+        "boundaryF" : 1,
+        "connectivity" : 0.5422430692911148,
+        "edgeDeltaE" : 1.363213266491351,
+        "edgeDeltaE95" : 5.7718146934334955,
+        "gradient" : 0.06917864083455948,
+        "iou" : 0.9996748849385441,
+        "keptBackground" : 2.0031187017325436e-05,
+        "missedItem" : 0.00030509038687926435
+      },
+      "new" : {
+        "bandMAE" : 0.022693037317443352,
+        "boundaryF" : 1,
+        "connectivity" : 0.28666861170530317,
+        "edgeDeltaE" : 1.6645993932941754,
+        "edgeDeltaE95" : 5.527529181167272,
+        "gradient" : 0.12079319319575307,
+        "iou" : 0.9996748849385441,
+        "keptBackground" : 2.0031187017325436e-05,
+        "missedItem" : 0.00030509038687926435
+      },
+      "previous app" : {
+        "bandMAE" : 0.04084150907064322,
+        "boundaryF" : 1,
+        "connectivity" : 0.9570644956827163,
+        "edgeDeltaE" : 2.7798450169193565,
+        "edgeDeltaE95" : 7.829781496299869,
+        "gradient" : 0.20019138994925126,
+        "iou" : 0.9995300397077925,
+        "keptBackground" : 4.622581619382793e-06,
+        "missedItem" : 0.0004653398830178678
+      }
+    },
+    "07_reflective_bottle" : {
+      "Apple model only" : {
+        "bandMAE" : 0.18298907543616844,
+        "boundaryF" : 0.8112698277758885,
+        "connectivity" : 8.531693591833115,
+        "edgeDeltaE" : 7.0124951454826,
+        "edgeDeltaE95" : 21.406296041601852,
+        "gradient" : 3.3426371446133962,
+        "iou" : 0.9889342887414533,
+        "keptBackground" : 0.009782394127639042,
+        "missedItem" : 0.0013915662797413782
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.05169998030385615,
+        "boundaryF" : 0.9957084420332113,
+        "connectivity" : 2.0537999547719954,
+        "edgeDeltaE" : 2.375701492147259,
+        "edgeDeltaE95" : 10.0993222407762,
+        "gradient" : 0.8112755736171529,
+        "iou" : 0.9943770389293106,
+        "keptBackground" : 0.005519960811933839,
+        "missedItem" : 0.00013403878351274221
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.26922334399646825,
+        "boundaryF" : 0.35255323382313586,
+        "connectivity" : 193.75151895290614,
+        "edgeDeltaE" : 12.572277591356887,
+        "edgeDeltaE95" : 47.08543188505236,
+        "gradient" : 6.598811398140333,
+        "iou" : 0.5335857810527752,
+        "keptBackground" : 0.00012916464593046067,
+        "missedItem" : 0.46634529852874157
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.2618048622289431,
+        "boundaryF" : 0.35255323382313586,
+        "connectivity" : 193.3332955752611,
+        "edgeDeltaE" : 12.207827925170319,
+        "edgeDeltaE95" : 47.08543188505236,
+        "gradient" : 7.158328929726375,
+        "iou" : 0.5335857810527752,
+        "keptBackground" : 0.00012916464593046067,
+        "missedItem" : 0.46634529852874157
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.26992467925865904,
+        "boundaryF" : 0.36865219901087415,
+        "connectivity" : 194.32651263588667,
+        "edgeDeltaE" : 12.4842888349748,
+        "edgeDeltaE95" : 47.08543188505236,
+        "gradient" : 5.929076223262223,
+        "iou" : 0.5379446120259056,
+        "keptBackground" : 0.00020715084724696523,
+        "missedItem" : 0.46194395229194135
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.2641617765915027,
+        "boundaryF" : 0.3560679788975386,
+        "connectivity" : 193.61234245038034,
+        "edgeDeltaE" : 12.300848502754416,
+        "edgeDeltaE95" : 47.08543188505236,
+        "gradient" : 6.590643000955053,
+        "iou" : 0.5351407065909993,
+        "keptBackground" : 0.00015597240263300912,
+        "missedItem" : 0.4647758262272469
+      },
+      "new" : {
+        "bandMAE" : 0.270715665899248,
+        "boundaryF" : 0.3560679788975386,
+        "connectivity" : 194.29957747215033,
+        "edgeDeltaE" : 12.59187541125344,
+        "edgeDeltaE95" : 47.08543188505236,
+        "gradient" : 6.056313745401372,
+        "iou" : 0.5351407065909993,
+        "keptBackground" : 0.00015597240263300912,
+        "missedItem" : 0.4647758262272469
+      },
+      "previous app" : {
+        "bandMAE" : 0.27130145615577766,
+        "boundaryF" : 0.35592513836780465,
+        "connectivity" : 194.24486961871386,
+        "edgeDeltaE" : 12.655663561283136,
+        "edgeDeltaE95" : 47.08543188505236,
+        "gradient" : 6.025634808297671,
+        "iou" : 0.5354758377356283,
+        "keptBackground" : 0.00015353533384186835,
+        "missedItem" : 0.46444194780286063
+      }
+    },
+    "08_fuzzy_knit_edge" : {
+      "Apple model only" : {
+        "bandMAE" : 0.08770104399332719,
+        "boundaryF" : 0.9972094738749986,
+        "connectivity" : 3.753193774044514,
+        "edgeDeltaE" : 4.6975574507492475,
+        "edgeDeltaE95" : 13.203099664066363,
+        "gradient" : 0.8492290397246807,
+        "iou" : 0.9968615172028548,
+        "keptBackground" : 0.0019869910268722492,
+        "missedItem" : 0.0011577279074289014
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.04572673810228822,
+        "boundaryF" : 0.9996275991701201,
+        "connectivity" : 2.237133216738701,
+        "edgeDeltaE" : 2.7010781480707626,
+        "edgeDeltaE95" : 10.650561324368262,
+        "gradient" : 0.4874376737347566,
+        "iou" : 0.9968616174492307,
+        "keptBackground" : 0.0029576560281389746,
+        "missedItem" : 0.0001900087787001632
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.050330298369377115,
+        "boundaryF" : 1,
+        "connectivity" : 1.3182234451174737,
+        "edgeDeltaE" : 2.764328117051985,
+        "edgeDeltaE95" : 9.854561309807508,
+        "gradient" : 0.20340654186658613,
+        "iou" : 0.9979926214478752,
+        "keptBackground" : 0.00011636196525048754,
+        "missedItem" : 0.001891250169387671
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.036045039767280414,
+        "boundaryF" : 1,
+        "connectivity" : 1.3093921574950218,
+        "edgeDeltaE" : 2.649198814963007,
+        "edgeDeltaE95" : 12.582636844935896,
+        "gradient" : 0.2927380156390451,
+        "iou" : 0.9979926214478752,
+        "keptBackground" : 0.00011636196525048754,
+        "missedItem" : 0.001891250169387671
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.058603045233463234,
+        "boundaryF" : 0.9996361651810078,
+        "connectivity" : 1.698541007578373,
+        "edgeDeltaE" : 3.100437314288455,
+        "edgeDeltaE95" : 10.564118374914226,
+        "gradient" : 0.21856575247346227,
+        "iou" : 0.9978040881369212,
+        "keptBackground" : 0.00010752434763652647,
+        "missedItem" : 0.002088623629432802
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.038209659136433136,
+        "boundaryF" : 1,
+        "connectivity" : 1.3066607877016068,
+        "edgeDeltaE" : 2.7330166284494384,
+        "edgeDeltaE95" : 12.45136062205355,
+        "gradient" : 0.2788227685555967,
+        "iou" : 0.997952868855477,
+        "keptBackground" : 0.0001222537103264616,
+        "missedItem" : 0.0019251277035745218
+      },
+      "new" : {
+        "bandMAE" : 0.057492455379936906,
+        "boundaryF" : 1,
+        "connectivity" : 1.7105997968912126,
+        "edgeDeltaE" : 3.0931785437903168,
+        "edgeDeltaE95" : 10.441903417589279,
+        "gradient" : 0.2191156729645774,
+        "iou" : 0.997952868855477,
+        "keptBackground" : 0.0001222537103264616,
+        "missedItem" : 0.0019251277035745218
+      },
+      "previous app" : {
+        "bandMAE" : 0.0557606354051917,
+        "boundaryF" : 0.9981031523800921,
+        "connectivity" : 1.4526195222139358,
+        "edgeDeltaE" : 3.3186197698440276,
+        "edgeDeltaE95" : 11.614877011495897,
+        "gradient" : 0.2497847555840539,
+        "iou" : 0.9980384187180801,
+        "keptBackground" : 0.0001885358424311697,
+        "missedItem" : 0.0017734152678681898
+      }
+    },
+    "09_sunglasses_gaps" : {
+      "Apple model only" : {
+        "bandMAE" : 0.1970230945283394,
+        "boundaryF" : 0.7753673861368383,
+        "connectivity" : 14.105174016177655,
+        "edgeDeltaE" : 13.744295309914575,
+        "edgeDeltaE95" : 62.16529370643577,
+        "gradient" : 6.262557800934128,
+        "iou" : 0.9706409026005945,
+        "keptBackground" : 0.004033549258949162,
+        "missedItem" : 0.02544396950601507
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.04306484483139861,
+        "boundaryF" : 0.9971298053839205,
+        "connectivity" : 3.065642995238304,
+        "edgeDeltaE" : 4.271602214262879,
+        "edgeDeltaE95" : 21.526861477419903,
+        "gradient" : 0.9387035627059269,
+        "iou" : 0.9922133746740892,
+        "keptBackground" : 0.0005552372978451504,
+        "missedItem" : 0.00723571145287093
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.13608877717969373,
+        "boundaryF" : 0.786020846106683,
+        "connectivity" : 8.82772354656458,
+        "edgeDeltaE" : 8.720215160176199,
+        "edgeDeltaE95" : 62.16529370643577,
+        "gradient" : 4.128752599766086,
+        "iou" : 0.9747619089494095,
+        "keptBackground" : 0.0022209491913806017,
+        "missedItem" : 0.023073194377120698
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.12373304855922991,
+        "boundaryF" : 0.786020846106683,
+        "connectivity" : 8.814415634095669,
+        "edgeDeltaE" : 7.3358211620073375,
+        "edgeDeltaE95" : 62.16529370643577,
+        "gradient" : 4.0385807342461035,
+        "iou" : 0.9747619089494095,
+        "keptBackground" : 0.0022209491913806017,
+        "missedItem" : 0.023073194377120698
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.13867306033321175,
+        "boundaryF" : 0.786020846106683,
+        "connectivity" : 9.234494135260581,
+        "edgeDeltaE" : 8.275786721501067,
+        "edgeDeltaE95" : 62.16529370643577,
+        "gradient" : 4.181047065258414,
+        "iou" : 0.9739971413843198,
+        "keptBackground" : 0.003022958621601375,
+        "missedItem" : 0.023058505559717387
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.12589672916999228,
+        "boundaryF" : 0.786020846106683,
+        "connectivity" : 8.996688177824021,
+        "edgeDeltaE" : 7.421302110380396,
+        "edgeDeltaE95" : 62.16529370643577,
+        "gradient" : 4.080544462372596,
+        "iou" : 0.97443944348723,
+        "keptBackground" : 0.002564667518618076,
+        "missedItem" : 0.02306144332319805
+      },
+      "new" : {
+        "bandMAE" : 0.13839267626893698,
+        "boundaryF" : 0.786020846106683,
+        "connectivity" : 9.031745113372804,
+        "edgeDeltaE" : 8.673130368956071,
+        "edgeDeltaE95" : 62.16529370643577,
+        "gradient" : 4.158285987670087,
+        "iou" : 0.97443944348723,
+        "keptBackground" : 0.002564667518618076,
+        "missedItem" : 0.02306144332319805
+      },
+      "previous app" : {
+        "bandMAE" : 0.14617001503752947,
+        "boundaryF" : 0.7857726901062959,
+        "connectivity" : 9.594670606613159,
+        "edgeDeltaE" : 8.507114998112701,
+        "edgeDeltaE95" : 62.16529370643577,
+        "gradient" : 4.268769949568284,
+        "iou" : 0.973683517062673,
+        "keptBackground" : 0.003349050367954876,
+        "missedItem" : 0.023055567796236725
+      }
+    },
+    "10_comb_narrow_teeth" : {
+      "Apple model only" : {
+        "bandMAE" : 0.42616629444451337,
+        "boundaryF" : 0.3637125229601517,
+        "connectivity" : 262.90761317867043,
+        "edgeDeltaE" : 24.072019944523877,
+        "edgeDeltaE95" : 47.480398995199415,
+        "gradient" : 52.29926136666284,
+        "iou" : 0.677559008570487,
+        "keptBackground" : 0.3657600582684713,
+        "missedItem" : 0.07461696897444399
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.2948225430427801,
+        "boundaryF" : 0.7403116448096716,
+        "connectivity" : 189.69758626520633,
+        "edgeDeltaE" : 17.76563989869311,
+        "edgeDeltaE95" : 49.13187209312665,
+        "gradient" : 34.12776297843018,
+        "iou" : 0.7225308195533234,
+        "keptBackground" : 0.15196527254081113,
+        "missedItem" : 0.1676695875341202
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.19822318750170936,
+        "boundaryF" : 0.866857264046546,
+        "connectivity" : 113.75860303276777,
+        "edgeDeltaE" : 11.916464737522539,
+        "edgeDeltaE95" : 46.71042671092361,
+        "gradient" : 13.793990154593763,
+        "iou" : 0.8267699002633144,
+        "keptBackground" : 0.14950020012608803,
+        "missedItem" : 0.04962783418909424
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.18360470148465716,
+        "boundaryF" : 0.866857264046546,
+        "connectivity" : 114.294365878582,
+        "edgeDeltaE" : 10.519318891652702,
+        "edgeDeltaE95" : 47.23702483525715,
+        "gradient" : 13.75623722371702,
+        "iou" : 0.8267699002633144,
+        "keptBackground" : 0.14950020012608803,
+        "missedItem" : 0.04962783418909424
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.19261912855705074,
+        "boundaryF" : 0.8893349405177066,
+        "connectivity" : 110.51511270070075,
+        "edgeDeltaE" : 11.42595044903625,
+        "edgeDeltaE95" : 46.61536406328599,
+        "gradient" : 10.789440104650037,
+        "iou" : 0.8359524972024176,
+        "keptBackground" : 0.13289918283278906,
+        "missedItem" : 0.05295009903235171
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.18050514848819738,
+        "boundaryF" : 0.8783380554501139,
+        "connectivity" : 110.66443847465516,
+        "edgeDeltaE" : 10.373888469170904,
+        "edgeDeltaE95" : 47.207085730130984,
+        "gradient" : 12.391440355487282,
+        "iou" : 0.8318985273010168,
+        "keptBackground" : 0.1393822373924859,
+        "missedItem" : 0.05214959468025348
+      },
+      "new" : {
+        "bandMAE" : 0.19413272263512638,
+        "boundaryF" : 0.8783380554501139,
+        "connectivity" : 109.6820835788846,
+        "edgeDeltaE" : 11.593843290887083,
+        "edgeDeltaE95" : 46.64495280731156,
+        "gradient" : 12.048887786858852,
+        "iou" : 0.8318985273010168,
+        "keptBackground" : 0.1393822373924859,
+        "missedItem" : 0.05214959468025348
+      },
+      "previous app" : {
+        "bandMAE" : 0.36199273499309786,
+        "boundaryF" : 0.4545821963610772,
+        "connectivity" : 210.52037162005902,
+        "edgeDeltaE" : 18.786004680262483,
+        "edgeDeltaE95" : 47.37399980355091,
+        "gradient" : 45.85343142656379,
+        "iou" : 0.7375070313331408,
+        "keptBackground" : 0.35591694681455954,
+        "missedItem" : 1.7178204980648752e-06
+      }
+    },
+    "11_red_shirt_24mp" : {
+      "Apple model only" : {
+        "bandMAE" : 0.27965309555593887,
+        "boundaryF" : 0.8010015417251362,
+        "connectivity" : 68.43136331015825,
+        "edgeDeltaE" : 26.771854047412585,
+        "edgeDeltaE95" : 43.1080318800874,
+        "gradient" : 18.694508905299983,
+        "iou" : 0.9962258169147191,
+        "keptBackground" : 0.0025680057187352405,
+        "missedItem" : 0.0012158694902921917
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.1212863868975417,
+        "boundaryF" : 0.9864137614060328,
+        "connectivity" : 22.637137715995312,
+        "edgeDeltaE" : 13.154310812890957,
+        "edgeDeltaE95" : 40.66625783015336,
+        "gradient" : 8.963667862960648,
+        "iou" : 0.9977798421341588,
+        "keptBackground" : 0.0003596548334801312,
+        "missedItem" : 0.0018613015228685584
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.04853895599504839,
+        "boundaryF" : 1,
+        "connectivity" : 5.49971959477663,
+        "edgeDeltaE" : 3.5212785072021515,
+        "edgeDeltaE95" : 9.335294924638216,
+        "gradient" : 0.9947263453846678,
+        "iou" : 0.9995483191635484,
+        "keptBackground" : 0.0004458188131071369,
+        "missedItem" : 6.063391158937438e-06
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.0315410689025036,
+        "boundaryF" : 1,
+        "connectivity" : 4.551066440582275,
+        "edgeDeltaE" : 2.779936789513879,
+        "edgeDeltaE95" : 12.780563912467887,
+        "gradient" : 0.772407912341639,
+        "iou" : 0.9995483191635484,
+        "keptBackground" : 0.0004458188131071369,
+        "missedItem" : 6.063391158937438e-06
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.06077152655905814,
+        "boundaryF" : 1,
+        "connectivity" : 8.345784279704095,
+        "edgeDeltaE" : 3.6444025506414843,
+        "edgeDeltaE95" : 9.975655669284876,
+        "gradient" : 1.5025787177126446,
+        "iou" : 0.9994573006616531,
+        "keptBackground" : 0.000540439627771608,
+        "missedItem" : 2.553006803763132e-06
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.03739558130076972,
+        "boundaryF" : 1,
+        "connectivity" : 5.7900389772653575,
+        "edgeDeltaE" : 3.054992559716911,
+        "edgeDeltaE95" : 13.242567849676295,
+        "gradient" : 1.035812703102742,
+        "iou" : 0.9995054381075169,
+        "keptBackground" : 0.0004908155580234621,
+        "missedItem" : 3.989073130879894e-06
+      },
+      "new" : {
+        "bandMAE" : 0.05519308159949863,
+        "boundaryF" : 1,
+        "connectivity" : 6.985049000680447,
+        "edgeDeltaE" : 3.562170834603118,
+        "edgeDeltaE95" : 9.329123813864657,
+        "gradient" : 1.2352809309038846,
+        "iou" : 0.9995054381075169,
+        "keptBackground" : 0.0004908155580234621,
+        "missedItem" : 3.989073130879894e-06
+      },
+      "previous app" : {
+        "bandMAE" : 0.10333179005472796,
+        "boundaryF" : 0.999698652546386,
+        "connectivity" : 18.623299631893634,
+        "edgeDeltaE" : 5.747169068214616,
+        "edgeDeltaE95" : 11.032922211768213,
+        "gradient" : 2.058652979707078,
+        "iou" : 0.9993937094726596,
+        "keptBackground" : 0.000606498678818979,
+        "missedItem" : 1.5956292523519575e-07
+      }
+    },
+    "12_striped_shirt_on_carpet" : {
+      "Apple model only" : {
+        "bandMAE" : 0.23906884194790884,
+        "boundaryF" : 0.7083213699725035,
+        "connectivity" : 68.90951811015606,
+        "edgeDeltaE" : 13.583593640218592,
+        "edgeDeltaE95" : 36.215492759975355,
+        "gradient" : 20.760271830755354,
+        "iou" : 0.9930098366324007,
+        "keptBackground" : 0.005719221970310003,
+        "missedItem" : 0.0013109196931973446
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.08651960410642283,
+        "boundaryF" : 0.9544109679957927,
+        "connectivity" : 21.863483272731305,
+        "edgeDeltaE" : 7.024671443811842,
+        "edgeDeltaE95" : 28.58674882969168,
+        "gradient" : 7.805356135188933,
+        "iou" : 0.9971890320887243,
+        "keptBackground" : 0.0012149539433275564,
+        "missedItem" : 0.0015994291644964684
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.1030151666395268,
+        "boundaryF" : 0.7780116758426674,
+        "connectivity" : 81.51101686406136,
+        "edgeDeltaE" : 8.74643145451469,
+        "edgeDeltaE95" : 30.715015952247438,
+        "gradient" : 9.661820686173316,
+        "iou" : 0.9887824656039695,
+        "keptBackground" : 0.0010824079474946434,
+        "missedItem" : 0.010147268396917403
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.08130407448173868,
+        "boundaryF" : 0.7780116758426674,
+        "connectivity" : 79.09725310820342,
+        "edgeDeltaE" : 7.302683955026562,
+        "edgeDeltaE95" : 31.017268843875748,
+        "gradient" : 10.631013239781243,
+        "iou" : 0.9887824656039695,
+        "keptBackground" : 0.0010824079474946434,
+        "missedItem" : 0.010147268396917403
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.11105644807148435,
+        "boundaryF" : 0.7561861277870969,
+        "connectivity" : 88.16782707077265,
+        "edgeDeltaE" : 9.236266044860846,
+        "edgeDeltaE95" : 37.14778793171495,
+        "gradient" : 10.876974405564185,
+        "iou" : 0.9885226252956294,
+        "keptBackground" : 0.0011554153839984536,
+        "missedItem" : 0.010335220455673543
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.08970781805543421,
+        "boundaryF" : 0.7688037763430612,
+        "connectivity" : 82.18434272909164,
+        "edgeDeltaE" : 7.835369930670184,
+        "edgeDeltaE95" : 33.81327821940726,
+        "gradient" : 10.781860809082406,
+        "iou" : 0.9885135810713502,
+        "keptBackground" : 0.001126640964579761,
+        "missedItem" : 0.010372719034171307
+      },
+      "new" : {
+        "bandMAE" : 0.10917271816581779,
+        "boundaryF" : 0.7688037763430612,
+        "connectivity" : 85.81000222504139,
+        "edgeDeltaE" : 9.085639130694409,
+        "edgeDeltaE95" : 33.38547438811869,
+        "gradient" : 9.820272868425556,
+        "iou" : 0.9885135810713502,
+        "keptBackground" : 0.001126640964579761,
+        "missedItem" : 0.010372719034171307
+      },
+      "previous app" : {
+        "bandMAE" : 0.11702536203631875,
+        "boundaryF" : 0.750472891967497,
+        "connectivity" : 93.48629587763548,
+        "edgeDeltaE" : 9.36234099763708,
+        "edgeDeltaE95" : 37.34546328225936,
+        "gradient" : 10.66904216279799,
+        "iou" : 0.9878801650575093,
+        "keptBackground" : 0.0015795319595792875,
+        "missedItem" : 0.010559446649547928
+      }
+    },
+    "13_leather_vest_cropped_lining" : {
+      "Apple model only" : {
+        "bandMAE" : 0.2647837338615076,
+        "boundaryF" : 0.5669458081801928,
+        "connectivity" : 107.49410101103783,
+        "edgeDeltaE" : 14.258847204421746,
+        "edgeDeltaE95" : 39.66204842559523,
+        "gradient" : 11.837476376227428,
+        "iou" : 0.9906115108067907,
+        "keptBackground" : 0.009066249920091484,
+        "missedItem" : 0.00040735766251553414
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.42267367177830517,
+        "boundaryF" : 0.20314530485093824,
+        "connectivity" : 2405.885413796842,
+        "edgeDeltaE" : 20.004182241125022,
+        "edgeDeltaE95" : 42.89668009350414,
+        "gradient" : 17.88839652406583,
+        "iou" : 0.7933563418964027,
+        "keptBackground" : 0.25809612537529963,
+        "missedItem" : 0.0018814602182143391
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.38864438287910374,
+        "boundaryF" : 0.338907624553569,
+        "connectivity" : 2386.389835991323,
+        "edgeDeltaE" : 17.911001666014318,
+        "edgeDeltaE95" : 42.92815543813616,
+        "gradient" : 14.093864565017935,
+        "iou" : 0.7944053653415633,
+        "keptBackground" : 0.2587965079734908,
+        "missedItem" : 5.300192634960482e-06
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.38428425809310923,
+        "boundaryF" : 0.338907624553569,
+        "connectivity" : 2387.7670895478727,
+        "edgeDeltaE" : 17.59918441604171,
+        "edgeDeltaE95" : 42.947546457798,
+        "gradient" : 14.373665505693468,
+        "iou" : 0.7944053653415633,
+        "keptBackground" : 0.2587965079734908,
+        "missedItem" : 5.300192634960482e-06
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.3884763509743722,
+        "boundaryF" : 0.3343707180378974,
+        "connectivity" : 2378.7504709923865,
+        "edgeDeltaE" : 17.774417847326752,
+        "edgeDeltaE95" : 42.91593222170054,
+        "gradient" : 14.114885618969817,
+        "iou" : 0.7944216819234897,
+        "keptBackground" : 0.2587748745341644,
+        "missedItem" : 1.947009539373238e-06
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.38534660856512143,
+        "boundaryF" : 0.33503196846202643,
+        "connectivity" : 2385.1999171035886,
+        "edgeDeltaE" : 17.63461192503905,
+        "edgeDeltaE95" : 42.94735535970351,
+        "gradient" : 14.504442613883896,
+        "iou" : 0.7944980025221349,
+        "keptBackground" : 0.25865232110038056,
+        "missedItem" : 3.245015898955397e-06
+      },
+      "new" : {
+        "bandMAE" : 0.3895012067238452,
+        "boundaryF" : 0.33503196846202643,
+        "connectivity" : 2382.7749534198642,
+        "edgeDeltaE" : 17.881700887281948,
+        "edgeDeltaE95" : 42.91593222170054,
+        "gradient" : 14.150681899684429,
+        "iou" : 0.7944980025221349,
+        "keptBackground" : 0.25865232110038056,
+        "missedItem" : 3.245015898955397e-06
+      },
+      "previous app" : {
+        "bandMAE" : 0.17796959811404295,
+        "boundaryF" : 0.8528746156270348,
+        "connectivity" : 95.9855515461564,
+        "edgeDeltaE" : 8.072024253691293,
+        "edgeDeltaE95" : 39.466252544275235,
+        "gradient" : 5.258817399551972,
+        "iou" : 0.9914101376162532,
+        "keptBackground" : 0.008602861649720652,
+        "missedItem" : 6.089813170372961e-05
+      }
+    },
+    "14_shirt_closeup_fills_frame" : {
+      "BiRefNet only" : {
+        "bandMAE" : 0.49138402232834655,
+        "boundaryF" : 0.011182439428453097,
+        "connectivity" : 3212.6620396215917,
+        "edgeDeltaE" : 20.928122053195658,
+        "edgeDeltaE95" : 43.054455804078884,
+        "gradient" : 14.618748680782199,
+        "iou" : 0.7367685898957038,
+        "keptBackground" : 0.3559582798910891,
+        "missedItem" : 0.0009725301672382501
+      }
+    },
+    "15_shirt_cut_off_by_frame" : {
+      "Apple model only" : {
+        "bandMAE" : 0.24951036966642945,
+        "boundaryF" : 0.4687544735615071,
+        "connectivity" : 202.36744633430243,
+        "edgeDeltaE" : 13.704066644009446,
+        "edgeDeltaE95" : 32.79816223931927,
+        "gradient" : 9.975573533239556,
+        "iou" : 0.9740535061153597,
+        "keptBackground" : 0.026017996288281664,
+        "missedItem" : 0.0006035733779431188
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.07985456878060233,
+        "boundaryF" : 0.8518004913641956,
+        "connectivity" : 15.91227954930067,
+        "edgeDeltaE" : 6.247905290603577,
+        "edgeDeltaE95" : 22.735725729332188,
+        "gradient" : 5.7730067665111475,
+        "iou" : 0.9985027967464583,
+        "keptBackground" : 0.00046500370641629164,
+        "missedItem" : 0.0010328957521875595
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.0762918564087122,
+        "boundaryF" : 0.6489477030305726,
+        "connectivity" : 85.9491548962593,
+        "edgeDeltaE" : 7.171837769580796,
+        "edgeDeltaE95" : 21.6274798831628,
+        "gradient" : 5.257214581426154,
+        "iou" : 0.9883923940731996,
+        "keptBackground" : 0.0001978952599571337,
+        "missedItem" : 0.011412007757035636
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.050323910636679424,
+        "boundaryF" : 0.6489477030305726,
+        "connectivity" : 84.16076346981525,
+        "edgeDeltaE" : 5.353795185613476,
+        "edgeDeltaE95" : 20.751501227336714,
+        "gradient" : 6.033724749882082,
+        "iou" : 0.9883923940731996,
+        "keptBackground" : 0.0001978952599571337,
+        "missedItem" : 0.011412007757035636
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.08406366630454792,
+        "boundaryF" : 0.6406273154800654,
+        "connectivity" : 92.23824978590011,
+        "edgeDeltaE" : 7.489076208083525,
+        "edgeDeltaE95" : 25.61545218443399,
+        "gradient" : 5.893282436491169,
+        "iou" : 0.9879322336936162,
+        "keptBackground" : 0.0002473332503157225,
+        "missedItem" : 0.011823417815932762
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.057549254609491445,
+        "boundaryF" : 0.6453688981071185,
+        "connectivity" : 86.74250807970762,
+        "edgeDeltaE" : 5.68634220100749,
+        "edgeDeltaE95" : 21.76408570988625,
+        "gradient" : 5.84103999365598,
+        "iou" : 0.9881669020535536,
+        "keptBackground" : 0.00022340239701170992,
+        "missedItem" : 0.011612339091880003
+      },
+      "new" : {
+        "bandMAE" : 0.08247749206211817,
+        "boundaryF" : 0.6453688981071185,
+        "connectivity" : 89.03746799767018,
+        "edgeDeltaE" : 7.406456389528524,
+        "edgeDeltaE95" : 22.797868806902482,
+        "gradient" : 5.1817595392707965,
+        "iou" : 0.9881669020535536,
+        "keptBackground" : 0.00022340239701170992,
+        "missedItem" : 0.011612339091880003
+      },
+      "previous app" : {
+        "bandMAE" : 0.08991046436325578,
+        "boundaryF" : 0.6312619363031253,
+        "connectivity" : 97.90601665431261,
+        "edgeDeltaE" : 7.847192097143329,
+        "edgeDeltaE95" : 28.44119174808082,
+        "gradient" : 5.434542005305596,
+        "iou" : 0.9880862543268407,
+        "keptBackground" : 0.00034463294728233633,
+        "missedItem" : 0.011573218595161468
+      }
+    },
+    "16_vest_closeup_corners" : {
+      "Apple model only" : {
+        "bandMAE" : 0.503228421386529,
+        "boundaryF" : 0,
+        "connectivity" : 7739.028484607995,
+        "edgeDeltaE" : 19.151839233540723,
+        "edgeDeltaE95" : 46.262351802451995,
+        "gradient" : 10.540651295482052,
+        "iou" : 0.35639914409380274,
+        "keptBackground" : 0,
+        "missedItem" : 0.6436008559061973
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.4930683317864824,
+        "boundaryF" : 0.0016973016760854051,
+        "connectivity" : 209.94086567497254,
+        "edgeDeltaE" : 22.75420323539891,
+        "edgeDeltaE95" : 43.943297633251,
+        "gradient" : 7.079494263280519,
+        "iou" : 0.9840566269634561,
+        "keptBackground" : 0.014878886742593685,
+        "missedItem" : 0.0013017059356558716
+      },
+      "previous app" : {
+        "bandMAE" : 0.503228421386529,
+        "boundaryF" : 0,
+        "connectivity" : 7793.283012688875,
+        "edgeDeltaE" : 19.151839233540723,
+        "edgeDeltaE95" : 46.262351802451995,
+        "gradient" : 9.037570606005804,
+        "iou" : 0.3520804903430867,
+        "keptBackground" : 0,
+        "missedItem" : 0.6479195096569134
+      }
+    },
+    "R_columbia_anorak_arms_out_concrete" : {
+      "Apple model only" : {
+        "bandMAE" : 0.24680262728744504,
+        "boundaryF" : 0.34306755388416965,
+        "connectivity" : 37.92333845001459,
+        "edgeDeltaE" : 13.9056701776996,
+        "edgeDeltaE95" : 34.843436294448765,
+        "gradient" : 9.374494818145045,
+        "iou" : 0.985916542864246,
+        "keptBackground" : 0.014012774767199419,
+        "missedItem" : 0.00026803068134134645
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.13975726156135385,
+        "boundaryF" : 0.7324308073004291,
+        "connectivity" : 19.972636531352997,
+        "edgeDeltaE" : 8.414298171531655,
+        "edgeDeltaE95" : 32.91033101607335,
+        "gradient" : 6.788862143044745,
+        "iou" : 0.9923956608984777,
+        "keptBackground" : 0.007281772565343714,
+        "missedItem" : 0.00037793960402552663
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.2184038785445579,
+        "boundaryF" : 0.6059223563877267,
+        "connectivity" : 31.85242047524452,
+        "edgeDeltaE" : 12.505279865752726,
+        "edgeDeltaE95" : 41.643927804328094,
+        "gradient" : 12.90178835577907,
+        "iou" : 0.9883697233528256,
+        "keptBackground" : 0.010473217156741974,
+        "missedItem" : 0.0012788659033512416
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.20995852701548187,
+        "boundaryF" : 0.6059223563877267,
+        "connectivity" : 31.889359788179398,
+        "edgeDeltaE" : 11.673861214989659,
+        "edgeDeltaE95" : 42.118750496944934,
+        "gradient" : 14.113166321887793,
+        "iou" : 0.9883697233528256,
+        "keptBackground" : 0.010473217156741974,
+        "missedItem" : 0.0012788659033512416
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.2302994817462865,
+        "boundaryF" : 0.586393917374377,
+        "connectivity" : 35.45109652340412,
+        "edgeDeltaE" : 13.102260126327726,
+        "edgeDeltaE95" : 41.922978809723865,
+        "gradient" : 12.741014016763671,
+        "iou" : 0.9879531707096256,
+        "keptBackground" : 0.010907949847210253,
+        "missedItem" : 0.0012702856528814727
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.21872846183128408,
+        "boundaryF" : 0.5978028332236818,
+        "connectivity" : 33.20244401484728,
+        "edgeDeltaE" : 12.09181962624869,
+        "edgeDeltaE95" : 42.30141349103888,
+        "gradient" : 13.895940657138938,
+        "iou" : 0.9880228338225795,
+        "keptBackground" : 0.010783740507076459,
+        "missedItem" : 0.0013225843224114917
+      },
+      "new" : {
+        "bandMAE" : 0.2294282351271666,
+        "boundaryF" : 0.5978028332236818,
+        "connectivity" : 34.54960629373789,
+        "edgeDeltaE" : 13.115939559587414,
+        "edgeDeltaE95" : 41.86448417654976,
+        "gradient" : 12.706707832422659,
+        "iou" : 0.9880228338225795,
+        "keptBackground" : 0.010783740507076459,
+        "missedItem" : 0.0013225843224114917
+      },
+      "previous app" : {
+        "bandMAE" : 0.23606397451838104,
+        "boundaryF" : 0.5382814408189279,
+        "connectivity" : 40.26041245293617,
+        "edgeDeltaE" : 13.186698757513826,
+        "edgeDeltaE95" : 42.05084046618703,
+        "gradient" : 13.280433824715011,
+        "iou" : 0.9858063251737916,
+        "keptBackground" : 0.013220123057135071,
+        "missedItem" : 0.0011611938969086993
+      }
+    },
+    "R_columbia_anorak_front_concrete" : {
+      "Apple model only" : {
+        "bandMAE" : 0.2224375928934299,
+        "boundaryF" : 0.42350254204517823,
+        "connectivity" : 60.250057529449464,
+        "edgeDeltaE" : 13.563526471307089,
+        "edgeDeltaE95" : 35.032609143794154,
+        "gradient" : 8.880234923007842,
+        "iou" : 0.9793551392995388,
+        "keptBackground" : 0.0104069869268432,
+        "missedItem" : 0.010452724569034278
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.11147658952800972,
+        "boundaryF" : 0.8400113447648593,
+        "connectivity" : 16.550550100207328,
+        "edgeDeltaE" : 7.861103342884653,
+        "edgeDeltaE95" : 31.816272325683563,
+        "gradient" : 4.9571436541167495,
+        "iou" : 0.9945173442275953,
+        "keptBackground" : 0.004867154460479888,
+        "missedItem" : 0.0006421862444227035
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.18907209576979458,
+        "boundaryF" : 0.744651238564027,
+        "connectivity" : 27.496145687103272,
+        "edgeDeltaE" : 11.941914640189239,
+        "edgeDeltaE95" : 42.73785749206302,
+        "gradient" : 10.668171070354022,
+        "iou" : 0.9915070617557463,
+        "keptBackground" : 0.007064792390148782,
+        "missedItem" : 0.001488146699582895
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.17571259692145266,
+        "boundaryF" : 0.744651238564027,
+        "connectivity" : 26.992232122302056,
+        "edgeDeltaE" : 10.695980639951625,
+        "edgeDeltaE95" : 43.09080354233945,
+        "gradient" : 11.387450828122027,
+        "iou" : 0.9915070617557463,
+        "keptBackground" : 0.007064792390148782,
+        "missedItem" : 0.001488146699582895
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.20055007322857846,
+        "boundaryF" : 0.7207364773719585,
+        "connectivity" : 31.569190247535705,
+        "edgeDeltaE" : 12.514798029783956,
+        "edgeDeltaE95" : 42.98175627187811,
+        "gradient" : 10.534683697097826,
+        "iou" : 0.9911893037231726,
+        "keptBackground" : 0.007336243437299084,
+        "missedItem" : 0.0015390902522672669
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.18397154017499326,
+        "boundaryF" : 0.7332468115325657,
+        "connectivity" : 28.046086912214754,
+        "edgeDeltaE" : 11.073043450690127,
+        "edgeDeltaE95" : 43.128575238845684,
+        "gradient" : 11.222239708606267,
+        "iou" : 0.9912804187643587,
+        "keptBackground" : 0.007243652600668365,
+        "missedItem" : 0.0015390902522672669
+      },
+      "new" : {
+        "bandMAE" : 0.1987521595904692,
+        "boundaryF" : 0.7332468115325657,
+        "connectivity" : 29.91370993924141,
+        "edgeDeltaE" : 12.486679978101,
+        "edgeDeltaE95" : 42.89934821186719,
+        "gradient" : 10.483596363712358,
+        "iou" : 0.9912804187643587,
+        "keptBackground" : 0.007243652600668365,
+        "missedItem" : 0.0015390902522672669
+      },
+      "previous app" : {
+        "bandMAE" : 0.2073755553987903,
+        "boundaryF" : 0.6565131435786618,
+        "connectivity" : 35.04517707753182,
+        "edgeDeltaE" : 12.5504329872482,
+        "edgeDeltaE95" : 42.9543083693114,
+        "gradient" : 11.000443250905148,
+        "iou" : 0.9898118599473492,
+        "keptBackground" : 0.008961603063455215,
+        "missedItem" : 0.001317839056302294
+      }
+    },
+    "R_columbia_cuff_closeup_tape" : {
+      "Apple model only" : {
+        "bandMAE" : 0.33205647007377437,
+        "boundaryF" : 0.26208806262259327,
+        "connectivity" : 98.77372838199139,
+        "edgeDeltaE" : 15.733320849334886,
+        "edgeDeltaE95" : 40.98009336011268,
+        "gradient" : 16.034618618895653,
+        "iou" : 0.9711631386572981,
+        "keptBackground" : 0.029654142907515783,
+        "missedItem" : 3.785084244686439e-05
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.23422093629095408,
+        "boundaryF" : 0.5471082843854986,
+        "connectivity" : 70.13228545993566,
+        "edgeDeltaE" : 11.780415023446805,
+        "edgeDeltaE95" : 40.93571889373541,
+        "gradient" : 14.487360555540308,
+        "iou" : 0.978877703061129,
+        "keptBackground" : 0.021478692963926817,
+        "missedItem" : 9.728330558711637e-05
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.2512584172560758,
+        "boundaryF" : 0.544679483537271,
+        "connectivity" : 73.69702459573746,
+        "edgeDeltaE" : 13.311731112078432,
+        "edgeDeltaE95" : 43.03088331667424,
+        "gradient" : 14.990053045687295,
+        "iou" : 0.9780124796580275,
+        "keptBackground" : 0.02217528127492262,
+        "missedItem" : 0.0002998185151712153
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.2470194851028039,
+        "boundaryF" : 0.544679483537271,
+        "connectivity" : 74.03529906392097,
+        "edgeDeltaE" : 12.744672302962753,
+        "edgeDeltaE95" : 43.358295145481705,
+        "gradient" : 16.365582106135363,
+        "iou" : 0.9780124796580275,
+        "keptBackground" : 0.02217528127492262,
+        "missedItem" : 0.0002998185151712153
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.2580333498711838,
+        "boundaryF" : 0.549588209075782,
+        "connectivity" : 72.33271996253728,
+        "edgeDeltaE" : 13.614172479201102,
+        "edgeDeltaE95" : 43.22769389694612,
+        "gradient" : 15.397859426897018,
+        "iou" : 0.9798585421306291,
+        "keptBackground" : 0.02021865834036673,
+        "missedItem" : 0.0003300327841419579
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.25001982997805733,
+        "boundaryF" : 0.5463148221671303,
+        "connectivity" : 69.50242053467035,
+        "edgeDeltaE" : 12.866185149168563,
+        "edgeDeltaE95" : 43.39234254212086,
+        "gradient" : 16.503390833954985,
+        "iou" : 0.9797326979660133,
+        "keptBackground" : 0.020338519341448466,
+        "missedItem" : 0.0003409896069555239
+      },
+      "new" : {
+        "bandMAE" : 0.25556917628779985,
+        "boundaryF" : 0.5463148221671303,
+        "connectivity" : 70.29157135152816,
+        "edgeDeltaE" : 13.510764119421125,
+        "edgeDeltaE95" : 43.16648971627982,
+        "gradient" : 15.138562170049108,
+        "iou" : 0.9797326979660133,
+        "keptBackground" : 0.020338519341448466,
+        "missedItem" : 0.0003409896069555239
+      },
+      "previous app" : {
+        "bandMAE" : 0.2709188514242081,
+        "boundaryF" : 0.43668595141078986,
+        "connectivity" : 82.99054344159364,
+        "edgeDeltaE" : 14.012028929564915,
+        "edgeDeltaE95" : 42.97446611578454,
+        "gradient" : 16.727543526195475,
+        "iou" : 0.9766743810016526,
+        "keptBackground" : 0.023634530858729366,
+        "missedItem" : 0.00024237820163342986
+      }
+    },
+    "R_columbia_hem_closeup_tape" : {
+      "BiRefNet only" : {
+        "bandMAE" : 0.1592611355694429,
+        "boundaryF" : 0.6815899985980491,
+        "connectivity" : 48.45630700778961,
+        "edgeDeltaE" : 8.65460219827347,
+        "edgeDeltaE95" : 26.514414720342742,
+        "gradient" : 7.665101736842597,
+        "iou" : 0.9971239029885572,
+        "keptBackground" : 0.0023179924859171703,
+        "missedItem" : 0.0005647712967868304
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.1566945505913404,
+        "boundaryF" : 0.8218855130811439,
+        "connectivity" : 46.63184371328354,
+        "edgeDeltaE" : 8.697780504862788,
+        "edgeDeltaE95" : 28.806050867983032,
+        "gradient" : 6.379999319963493,
+        "iou" : 0.9979052457560943,
+        "keptBackground" : 0.001602356291950794,
+        "missedItem" : 0.0004957544945977341
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.14776024694093248,
+        "boundaryF" : 0.8218855130811439,
+        "connectivity" : 43.930693455040455,
+        "edgeDeltaE" : 7.953499104374707,
+        "edgeDeltaE95" : 30.121997793115217,
+        "gradient" : 6.622466702375654,
+        "iou" : 0.9979052457560943,
+        "keptBackground" : 0.001602356291950794,
+        "missedItem" : 0.0004957544945977341
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.16335670030050523,
+        "boundaryF" : 0.8213346258715954,
+        "connectivity" : 50.96879149365425,
+        "edgeDeltaE" : 9.148981253196931,
+        "edgeDeltaE95" : 30.928646133305715,
+        "gradient" : 6.404648570816611,
+        "iou" : 0.9979602393210503,
+        "keptBackground" : 0.001633073629263124,
+        "missedItem" : 0.0004100181290614201
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.1545037744050202,
+        "boundaryF" : 0.8307807732143957,
+        "connectivity" : 44.742487393438815,
+        "edgeDeltaE" : 8.363904652611561,
+        "edgeDeltaE95" : 31.786221880962817,
+        "gradient" : 6.510996458527933,
+        "iou" : 0.997971675663757,
+        "keptBackground" : 0.0016254915016986882,
+        "missedItem" : 0.0004061298585155555
+      },
+      "new" : {
+        "bandMAE" : 0.1654852647212971,
+        "boundaryF" : 0.8307807732143957,
+        "connectivity" : 49.05772940188646,
+        "edgeDeltaE" : 9.248959920633547,
+        "edgeDeltaE95" : 30.26622154141697,
+        "gradient" : 6.310661476706527,
+        "iou" : 0.997971675663757,
+        "keptBackground" : 0.0016254915016986882,
+        "missedItem" : 0.0004061298585155555
+      }
+    },
+    "R_columbia_side_closeup_tape" : {
+      "Apple model only" : {
+        "bandMAE" : 0.21885379003048044,
+        "boundaryF" : 0.47464225220361017,
+        "connectivity" : 1390.8938542955518,
+        "edgeDeltaE" : 12.014841015651959,
+        "edgeDeltaE95" : 38.24765273402272,
+        "gradient" : 8.73401800669295,
+        "iou" : 0.6631819311394471,
+        "keptBackground" : 0.003094365664738174,
+        "missedItem" : 0.33476594146336025
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.19011130296993412,
+        "boundaryF" : 0.610217120857427,
+        "connectivity" : 49.89794562602043,
+        "edgeDeltaE" : 10.971396219550869,
+        "edgeDeltaE95" : 41.87538830293463,
+        "gradient" : 7.836001896294063,
+        "iou" : 0.9919739915216891,
+        "keptBackground" : 0.0019990557589610147,
+        "missedItem" : 0.006042997157819923
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.18921377355032876,
+        "boundaryF" : 0.7283907961604318,
+        "connectivity" : 39.2545372568965,
+        "edgeDeltaE" : 11.619737663444319,
+        "edgeDeltaE95" : 36.14719368538128,
+        "gradient" : 8.417015913470742,
+        "iou" : 0.9953202573495912,
+        "keptBackground" : 0.00326386347836187,
+        "missedItem" : 0.0014311532131717503
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.17999413431212602,
+        "boundaryF" : 0.7283907961604318,
+        "connectivity" : 36.90657122379542,
+        "edgeDeltaE" : 9.962740805295246,
+        "edgeDeltaE95" : 37.3385454250832,
+        "gradient" : 9.16915018010577,
+        "iou" : 0.9953202573495912,
+        "keptBackground" : 0.00326386347836187,
+        "missedItem" : 0.0014311532131717503
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.19592449003928136,
+        "boundaryF" : 0.6797246347776683,
+        "connectivity" : 40.85448600715399,
+        "edgeDeltaE" : 12.043450721337642,
+        "edgeDeltaE95" : 36.92145885771228,
+        "gradient" : 8.519098257886052,
+        "iou" : 0.9954879386759852,
+        "keptBackground" : 0.0034125074837285736,
+        "missedItem" : 0.0011149512833215365
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.18366164037898214,
+        "boundaryF" : 0.7078882959225727,
+        "connectivity" : 37.264269303143024,
+        "edgeDeltaE" : 10.304093057870125,
+        "edgeDeltaE95" : 37.48739323086642,
+        "gradient" : 9.217273996251846,
+        "iou" : 0.995246086497977,
+        "keptBackground" : 0.0033722547840697274,
+        "missedItem" : 0.0013976901255035527
+      },
+      "new" : {
+        "bandMAE" : 0.19243225108329085,
+        "boundaryF" : 0.7078882959225727,
+        "connectivity" : 40.079237143576144,
+        "edgeDeltaE" : 11.955868444733458,
+        "edgeDeltaE95" : 36.64047939369754,
+        "gradient" : 8.464354474519125,
+        "iou" : 0.995246086497977,
+        "keptBackground" : 0.0033722547840697274,
+        "missedItem" : 0.0013976901255035527
+      },
+      "previous app" : {
+        "bandMAE" : 0.22024383498174666,
+        "boundaryF" : 0.36639041648379705,
+        "connectivity" : 1419.658318425715,
+        "edgeDeltaE" : 12.567242937385384,
+        "edgeDeltaE95" : 41.94394902307046,
+        "gradient" : 16.1921979048462,
+        "iou" : 0.6560547813551177,
+        "keptBackground" : 0.003171961230345589,
+        "missedItem" : 0.341864238313441
+      }
+    },
+    "R_michigan_cuff_tape" : {
+      "Apple model only" : {
+        "bandMAE" : 0.24208592981068963,
+        "boundaryF" : 0.46362644527212227,
+        "connectivity" : 43.60822629070282,
+        "edgeDeltaE" : 12.331739456591897,
+        "edgeDeltaE95" : 31.14536947581589,
+        "gradient" : 7.021753985200397,
+        "iou" : 0.9847522265525231,
+        "keptBackground" : 0.011750653575785744,
+        "missedItem" : 0.003676291175274502
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.11802166377033323,
+        "boundaryF" : 0.8995349206931075,
+        "connectivity" : 26.809222706198693,
+        "edgeDeltaE" : 7.157428513984601,
+        "edgeDeltaE95" : 22.0272455699372,
+        "gradient" : 3.2317240287035025,
+        "iou" : 0.9904827321899529,
+        "keptBackground" : 0.0041220008133387555,
+        "missedItem" : 0.005434497182362168
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.15379628702591655,
+        "boundaryF" : 0.7885429988081676,
+        "connectivity" : 30.312510984897614,
+        "edgeDeltaE" : 10.262587192089477,
+        "edgeDeltaE95" : 28.66289350831015,
+        "gradient" : 5.604115444686999,
+        "iou" : 0.9892867437762827,
+        "keptBackground" : 0.0028671353047115553,
+        "missedItem" : 0.007876837274153257
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.15389700452154811,
+        "boundaryF" : 0.7885429988081676,
+        "connectivity" : 30.607685472786425,
+        "edgeDeltaE" : 9.238826581480016,
+        "edgeDeltaE95" : 29.48022885442951,
+        "gradient" : 6.317629102610881,
+        "iou" : 0.9892867437762827,
+        "keptBackground" : 0.0028671353047115553,
+        "missedItem" : 0.007876837274153257
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.1582167074329071,
+        "boundaryF" : 0.7724768247405087,
+        "connectivity" : 31.167440332949162,
+        "edgeDeltaE" : 10.264059220658865,
+        "edgeDeltaE95" : 29.032280008564264,
+        "gradient" : 5.624294576803557,
+        "iou" : 0.9889731590305314,
+        "keptBackground" : 0.0029661302503921454,
+        "missedItem" : 0.008093417765642248
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.15560595780723976,
+        "boundaryF" : 0.7880392685487094,
+        "connectivity" : 30.96065802192688,
+        "edgeDeltaE" : 9.214959570141867,
+        "edgeDeltaE95" : 29.403759463052438,
+        "gradient" : 6.235425670532004,
+        "iou" : 0.989121397088472,
+        "keptBackground" : 0.0027909138441875327,
+        "missedItem" : 0.008118050310811595
+      },
+      "new" : {
+        "bandMAE" : 0.15569045460290235,
+        "boundaryF" : 0.7880392685487094,
+        "connectivity" : 30.689401163637637,
+        "edgeDeltaE" : 10.3123640807435,
+        "edgeDeltaE95" : 28.682965033666218,
+        "gradient" : 5.496423651678031,
+        "iou" : 0.989121397088472,
+        "keptBackground" : 0.0027909138441875327,
+        "missedItem" : 0.008118050310811595
+      },
+      "previous app" : {
+        "bandMAE" : 0.16988610271960006,
+        "boundaryF" : 0.6754953871553311,
+        "connectivity" : 30.70543923944235,
+        "edgeDeltaE" : 11.215050285215534,
+        "edgeDeltaE95" : 30.743199423851756,
+        "gradient" : 6.462228784456505,
+        "iou" : 0.9910472080263031,
+        "keptBackground" : 0.005188636495671876,
+        "missedItem" : 0.003810608261197932
+      }
+    },
+    "R_michigan_front_closeup_tape" : {
+      "BiRefNet only" : {
+        "bandMAE" : 0.1424230934550141,
+        "boundaryF" : 0.6555454967782965,
+        "connectivity" : 27.39650366795063,
+        "edgeDeltaE" : 10.162679532714122,
+        "edgeDeltaE95" : 38.14043907289078,
+        "gradient" : 7.566373275834771,
+        "iou" : 0.9949293925750763,
+        "keptBackground" : 0.004652913038911632,
+        "missedItem" : 0.00044128748141466893
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.1477854416878105,
+        "boundaryF" : 0.6929901402840829,
+        "connectivity" : 26.45544837206602,
+        "edgeDeltaE" : 12.102890921348445,
+        "edgeDeltaE95" : 44.94809784603774,
+        "gradient" : 8.653880562760685,
+        "iou" : 0.9953744106730865,
+        "keptBackground" : 0.004382397767770448,
+        "missedItem" : 0.00026346273148387196
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.14505288713685419,
+        "boundaryF" : 0.6929901402840829,
+        "connectivity" : 24.716017700016497,
+        "edgeDeltaE" : 11.613674002901375,
+        "edgeDeltaE95" : 46.172718727900055,
+        "gradient" : 9.451227930680108,
+        "iou" : 0.9953744106730865,
+        "keptBackground" : 0.004382397767770448,
+        "missedItem" : 0.00026346273148387196
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.15162222070141051,
+        "boundaryF" : 0.6686806139761402,
+        "connectivity" : 28.220522611141206,
+        "edgeDeltaE" : 12.312930971531358,
+        "edgeDeltaE95" : 44.89045276091881,
+        "gradient" : 8.473720594885487,
+        "iou" : 0.9952403089812275,
+        "keptBackground" : 0.004501787189112088,
+        "missedItem" : 0.00027933094571282413
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.1482652909979837,
+        "boundaryF" : 0.6779619401321135,
+        "connectivity" : 25.137521577596665,
+        "edgeDeltaE" : 11.842352149454848,
+        "edgeDeltaE95" : 46.23198858666242,
+        "gradient" : 9.36638918260304,
+        "iou" : 0.9953026049692135,
+        "keptBackground" : 0.0044718138955685115,
+        "missedItem" : 0.0002465870115895895
+      },
+      "new" : {
+        "bandMAE" : 0.15179952588929574,
+        "boundaryF" : 0.6779619401321135,
+        "connectivity" : 27.53587166827917,
+        "edgeDeltaE" : 12.398624759389607,
+        "edgeDeltaE95" : 44.87902684860323,
+        "gradient" : 8.562262551499742,
+        "iou" : 0.9953026049692135,
+        "keptBackground" : 0.0044718138955685115,
+        "missedItem" : 0.0002465870115895895
+      }
+    },
+    "R_michigan_jacket_back_concrete" : {
+      "Apple model only" : {
+        "bandMAE" : 0.16480090017405347,
+        "boundaryF" : 0.512363568861773,
+        "connectivity" : 53.182478245019915,
+        "edgeDeltaE" : 11.843991895444844,
+        "edgeDeltaE95" : 32.92117332386346,
+        "gradient" : 9.499114508492148,
+        "iou" : 0.9835517309246777,
+        "keptBackground" : 0.007185651080993008,
+        "missedItem" : 0.009380809516790841
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.11784987017149016,
+        "boundaryF" : 0.6226887847379551,
+        "connectivity" : 22.359237577795984,
+        "edgeDeltaE" : 9.069626116239402,
+        "edgeDeltaE95" : 35.9576762562089,
+        "gradient" : 9.013100303634388,
+        "iou" : 0.993470225393827,
+        "keptBackground" : 0.003713336154391103,
+        "missedItem" : 0.002840685699906993
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.15576852378881914,
+        "boundaryF" : 0.5883736345975804,
+        "connectivity" : 28.016449105858804,
+        "edgeDeltaE" : 11.649336091770872,
+        "edgeDeltaE95" : 44.211584666591584,
+        "gradient" : 11.712914278254686,
+        "iou" : 0.9921347459549524,
+        "keptBackground" : 0.0044561496804,
+        "missedItem" : 0.0034441531139467172
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.14915808694440885,
+        "boundaryF" : 0.5883736345975804,
+        "connectivity" : 27.715857061862945,
+        "edgeDeltaE" : 10.982050917729072,
+        "edgeDeltaE95" : 44.70067455764574,
+        "gradient" : 12.485259703435775,
+        "iou" : 0.9921347459549524,
+        "keptBackground" : 0.0044561496804,
+        "missedItem" : 0.0034441531139467172
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.16486764428295228,
+        "boundaryF" : 0.5679931504663381,
+        "connectivity" : 30.75977240085602,
+        "edgeDeltaE" : 12.084464105448248,
+        "edgeDeltaE95" : 44.30661317310506,
+        "gradient" : 11.76818536137297,
+        "iou" : 0.9916502321220182,
+        "keptBackground" : 0.004777633230061163,
+        "missedItem" : 0.0036120267763977676
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.15440202472266548,
+        "boundaryF" : 0.5781262414609027,
+        "connectivity" : 28.750882511019707,
+        "edgeDeltaE" : 11.233947875299052,
+        "edgeDeltaE95" : 44.88166743297069,
+        "gradient" : 12.479606652151642,
+        "iou" : 0.9918470584466454,
+        "keptBackground" : 0.004675958114241136,
+        "missedItem" : 0.003515106252324721
+      },
+      "new" : {
+        "bandMAE" : 0.16205780087609672,
+        "boundaryF" : 0.5781262414609027,
+        "connectivity" : 29.52815678358078,
+        "edgeDeltaE" : 12.028166463373717,
+        "edgeDeltaE95" : 44.36385397825694,
+        "gradient" : 11.734138889062109,
+        "iou" : 0.9918470584466454,
+        "keptBackground" : 0.004675958114241136,
+        "missedItem" : 0.003515106252324721
+      },
+      "previous app" : {
+        "bandMAE" : 0.1739272436678622,
+        "boundaryF" : 0.544830171552031,
+        "connectivity" : 32.545019622266295,
+        "edgeDeltaE" : 12.611875477294287,
+        "edgeDeltaE95" : 44.30428704954009,
+        "gradient" : 12.011600824818176,
+        "iou" : 0.9909744706351215,
+        "keptBackground" : 0.005811208328289199,
+        "missedItem" : 0.003266770268001707
+      }
+    },
+    "R_michigan_jacket_front_open_collar" : {
+      "Apple model only" : {
+        "bandMAE" : 0.21109705925679323,
+        "boundaryF" : 0.3372988699241854,
+        "connectivity" : 37.125466733276845,
+        "edgeDeltaE" : 13.25653510446844,
+        "edgeDeltaE95" : 36.608741980363995,
+        "gradient" : 9.752823350157621,
+        "iou" : 0.9897139320846556,
+        "keptBackground" : 0.01027492421690805,
+        "missedItem" : 0.00011683226675648366
+      },
+      "BiRefNet only" : {
+        "bandMAE" : 0.10961436102473472,
+        "boundaryF" : 0.7710559749833131,
+        "connectivity" : 18.87430813831091,
+        "edgeDeltaE" : 8.823079587382487,
+        "edgeDeltaE95" : 34.22713448438073,
+        "gradient" : 6.452498230081045,
+        "iou" : 0.9949262821933906,
+        "keptBackground" : 0.004957126417424498,
+        "missedItem" : 0.0001417424497586168
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.14626077510745242,
+        "boundaryF" : 0.6631378862349582,
+        "connectivity" : 23.057078530848027,
+        "edgeDeltaE" : 11.898751387250865,
+        "edgeDeltaE95" : 45.669974135255686,
+        "gradient" : 9.892002020107359,
+        "iou" : 0.9938300138463616,
+        "keptBackground" : 0.005689696306275963,
+        "missedItem" : 0.0005153951947906142
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.1403593192795263,
+        "boundaryF" : 0.6631378862349582,
+        "connectivity" : 23.17240599656105,
+        "edgeDeltaE" : 11.253732754334218,
+        "edgeDeltaE95" : 45.99347507703921,
+        "gradient" : 10.573656616232897,
+        "iou" : 0.9938300138463616,
+        "keptBackground" : 0.005689696306275963,
+        "missedItem" : 0.0005153951947906142
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.14989860493141768,
+        "boundaryF" : 0.6545172174518545,
+        "connectivity" : 24.483652816593647,
+        "edgeDeltaE" : 12.04167442475783,
+        "edgeDeltaE95" : 45.584668248272486,
+        "gradient" : 9.93452327330601,
+        "iou" : 0.9937649888461183,
+        "keptBackground" : 0.0057802149994386435,
+        "missedItem" : 0.0004908358594363984
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.1419220851837013,
+        "boundaryF" : 0.6630421045082672,
+        "connectivity" : 23.327539305627347,
+        "edgeDeltaE" : 11.32990068517692,
+        "edgeDeltaE95" : 45.95558259414734,
+        "gradient" : 10.46813585130331,
+        "iou" : 0.993813439713566,
+        "keptBackground" : 0.0057742505894240485,
+        "missedItem" : 0.0004480324463904794
+      },
+      "new" : {
+        "bandMAE" : 0.14901179636304723,
+        "boundaryF" : 0.6630421045082672,
+        "connectivity" : 23.76628421741724,
+        "edgeDeltaE" : 12.071526899355094,
+        "edgeDeltaE95" : 45.559285368608826,
+        "gradient" : 9.81440007446134,
+        "iou" : 0.993813439713566,
+        "keptBackground" : 0.0057742505894240485,
+        "missedItem" : 0.0004480324463904794
+      },
+      "previous app" : {
+        "bandMAE" : 0.16307613153780962,
+        "boundaryF" : 0.5822790113995896,
+        "connectivity" : 30.423407587587832,
+        "edgeDeltaE" : 12.595301480737973,
+        "edgeDeltaE95" : 46.455703714087356,
+        "gradient" : 10.71402679532318,
+        "iou" : 0.9920216396310565,
+        "keptBackground" : 0.007553048164365106,
+        "missedItem" : 0.0004855731447176378
+      }
+    },
+    "R_michigan_sleeve_stripes_tape" : {
+      "BiRefNet only" : {
+        "bandMAE" : 0.17171407140169345,
+        "boundaryF" : 0.6921116860424665,
+        "connectivity" : 21.834155068933963,
+        "edgeDeltaE" : 8.906524124524484,
+        "edgeDeltaE95" : 27.73181784167084,
+        "gradient" : 5.425727830296938,
+        "iou" : 0.9970658611528709,
+        "keptBackground" : 0.0028559280890655724,
+        "missedItem" : 8.659044761423858e-05
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.1117354707927945,
+        "boundaryF" : 0.9262870223382719,
+        "connectivity" : 14.567115748345852,
+        "edgeDeltaE" : 8.544642836535319,
+        "edgeDeltaE95" : 30.47178659208838,
+        "gradient" : 3.311388855526642,
+        "iou" : 0.9982113717505939,
+        "keptBackground" : 0.0014140511973318468,
+        "missedItem" : 0.00037710626399189745
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.10837856837326733,
+        "boundaryF" : 0.9262870223382719,
+        "connectivity" : 13.221763426601887,
+        "edgeDeltaE" : 7.7945952715076166,
+        "edgeDeltaE95" : 30.670762130778535,
+        "gradient" : 3.6967828816280774,
+        "iou" : 0.9982113717505939,
+        "keptBackground" : 0.0014140511973318468,
+        "missedItem" : 0.00037710626399189745
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.10177530639188058,
+        "boundaryF" : 0.932755293889786,
+        "connectivity" : 13.41847060841322,
+        "edgeDeltaE" : 8.213382728059255,
+        "edgeDeltaE95" : 28.78148684016221,
+        "gradient" : 2.8913554430486728,
+        "iou" : 0.9984954023375007,
+        "keptBackground" : 0.0011212003576477364,
+        "missedItem" : 0.00038508426028893965
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.10490730443296524,
+        "boundaryF" : 0.9254129679370072,
+        "connectivity" : 12.531455583930015,
+        "edgeDeltaE" : 7.723302283311702,
+        "edgeDeltaE95" : 29.917692602948005,
+        "gradient" : 3.502631656187861,
+        "iou" : 0.9983564285855879,
+        "keptBackground" : 0.0012389244493479935,
+        "missedItem" : 0.0004066832258736149
+      },
+      "new" : {
+        "bandMAE" : 0.10849997210390504,
+        "boundaryF" : 0.9254129679370072,
+        "connectivity" : 13.891947151720524,
+        "edgeDeltaE" : 8.525176462091894,
+        "edgeDeltaE95" : 29.786852504617013,
+        "gradient" : 3.1378408643225244,
+        "iou" : 0.9983564285855879,
+        "keptBackground" : 0.0012389244493479935,
+        "missedItem" : 0.0004066832258736149
+      }
+    },
+    "R_michigan_underarm_closeup" : {
+      "BiRefNet only" : {
+        "bandMAE" : 0.15964295588289168,
+        "boundaryF" : 0.7154873289240432,
+        "connectivity" : 12.62629281795025,
+        "edgeDeltaE" : 7.677698356159935,
+        "edgeDeltaE95" : 26.354931182476605,
+        "gradient" : 3.536514059156794,
+        "iou" : 0.997995005591593,
+        "keptBackground" : 0.0019291674275993857,
+        "missedItem" : 7.969495071279514e-05
+      },
+      "edges: radius 3" : {
+        "bandMAE" : 0.0973615877094212,
+        "boundaryF" : 0.9364340735431849,
+        "connectivity" : 7.580402674973011,
+        "edgeDeltaE" : 7.717984895369528,
+        "edgeDeltaE95" : 27.264245880286406,
+        "gradient" : 2.1334282215801856,
+        "iou" : 0.999035136267967,
+        "keptBackground" : 0.0007454850561974316,
+        "missedItem" : 0.00022009796732906745
+      },
+      "edges: radius 3, tight levels" : {
+        "bandMAE" : 0.08991248144265261,
+        "boundaryF" : 0.9364340735431849,
+        "connectivity" : 6.8171834504008295,
+        "edgeDeltaE" : 6.772804394172352,
+        "edgeDeltaE95" : 27.342159780101955,
+        "gradient" : 2.2884878519693586,
+        "iou" : 0.999035136267967,
+        "keptBackground" : 0.0007454850561974316,
+        "missedItem" : 0.00022009796732906745
+      },
+      "edges: radius 8, finer eps" : {
+        "bandMAE" : 0.11646651472306764,
+        "boundaryF" : 0.903961185125877,
+        "connectivity" : 9.169565212607385,
+        "edgeDeltaE" : 7.913999395353859,
+        "edgeDeltaE95" : 26.243107934425517,
+        "gradient" : 2.235206820981153,
+        "iou" : 0.9988800432700339,
+        "keptBackground" : 0.0004636797132380808,
+        "missedItem" : 0.0006567963179433806
+      },
+      "edges: tight levels" : {
+        "bandMAE" : 0.09320869625149215,
+        "boundaryF" : 0.9266874251118704,
+        "connectivity" : 7.018404995679855,
+        "edgeDeltaE" : 6.824451101030626,
+        "edgeDeltaE95" : 26.718619296139842,
+        "gradient" : 2.1951961729253373,
+        "iou" : 0.9990190019986992,
+        "keptBackground" : 0.0005850958450450351,
+        "missedItem" : 0.00039647613411036327
+      },
+      "new" : {
+        "bandMAE" : 0.10361582288426999,
+        "boundaryF" : 0.9266874251118704,
+        "connectivity" : 8.0650927978158,
+        "edgeDeltaE" : 7.86033585194497,
+        "edgeDeltaE95" : 26.62272321911081,
+        "gradient" : 2.0790153358621537,
+        "iou" : 0.9990190019986992,
+        "keptBackground" : 0.0005850958450450351,
+        "missedItem" : 0.00039647613411036327
+      }
+    }
+  },
+  "timings" : {
+    "01_navy_shirt_on_white" : {
+      "Apple model only" : 1.4298410415649414,
+      "BiRefNet only" : 2.9026269912719727,
+      "edges: radius 3" : 3.7915979623794556,
+      "edges: radius 3, tight levels" : 4.329985976219177,
+      "edges: radius 8, finer eps" : 3.5772470235824585,
+      "edges: tight levels" : 3.7085299491882324,
+      "new" : 3.398800015449524,
+      "previous app" : 2.168735980987549
+    },
+    "02_white_on_white" : {
+      "Apple model only" : 0.5669898986816406,
+      "BiRefNet only" : 2.8844980001449585,
+      "edges: radius 3" : 6.260560035705566,
+      "edges: radius 3, tight levels" : 5.973194003105164,
+      "edges: radius 8, finer eps" : 5.411149024963379,
+      "edges: tight levels" : 5.545587062835693,
+      "new" : 5.526160955429077,
+      "previous app" : 1.1615279912948608
+    },
+    "03_black_on_dark_wood" : {
+      "Apple model only" : 0.37729907035827637,
+      "BiRefNet only" : 2.76092791557312,
+      "edges: radius 3" : 4.599037051200867,
+      "edges: radius 3, tight levels" : 4.627223968505859,
+      "edges: radius 8, finer eps" : 4.2415560483932495,
+      "edges: tight levels" : 4.453751087188721,
+      "new" : 4.096634030342102,
+      "previous app" : 0.7936819791793823
+    },
+    "04_watch_thin_straps" : {
+      "Apple model only" : 0.21604108810424805,
+      "BiRefNet only" : 2.3159259557724,
+      "edges: radius 3" : 7.13620400428772,
+      "edges: radius 3, tight levels" : 6.74039900302887,
+      "edges: radius 8, finer eps" : 5.879554986953735,
+      "edges: tight levels" : 4.838655114173889,
+      "new" : 5.059629917144775,
+      "previous app" : 0.8401800394058228
+    },
+    "05_fine_chain_on_marble" : {
+      "BiRefNet only" : 6.155393004417419
+    },
+    "06_mug_handle_gap" : {
+      "Apple model only" : 0.3044379949569702,
+      "BiRefNet only" : 3.3602280616760254,
+      "edges: radius 3" : 5.462562084197998,
+      "edges: radius 3, tight levels" : 5.9493759870529175,
+      "edges: radius 8, finer eps" : 6.389649033546448,
+      "edges: tight levels" : 5.13142991065979,
+      "new" : 6.294501900672913,
+      "previous app" : 1.9062869548797607
+    },
+    "07_reflective_bottle" : {
+      "Apple model only" : 0.4161250591278076,
+      "BiRefNet only" : 2.6740529537200928,
+      "edges: radius 3" : 5.404433012008667,
+      "edges: radius 3, tight levels" : 4.514119029045105,
+      "edges: radius 8, finer eps" : 6.229970932006836,
+      "edges: tight levels" : 4.474139094352722,
+      "new" : 5.289331078529358,
+      "previous app" : 0.9551389217376709
+    },
+    "08_fuzzy_knit_edge" : {
+      "Apple model only" : 0.3364880084991455,
+      "BiRefNet only" : 2.472391963005066,
+      "edges: radius 3" : 4.81467592716217,
+      "edges: radius 3, tight levels" : 4.579730033874512,
+      "edges: radius 8, finer eps" : 4.904747009277344,
+      "edges: tight levels" : 5.314242005348206,
+      "new" : 4.732985019683838,
+      "previous app" : 0.8843250274658203
+    },
+    "09_sunglasses_gaps" : {
+      "Apple model only" : 0.3840010166168213,
+      "BiRefNet only" : 2.8120819330215454,
+      "edges: radius 3" : 4.345615029335022,
+      "edges: radius 3, tight levels" : 4.766635894775391,
+      "edges: radius 8, finer eps" : 5.463953018188477,
+      "edges: tight levels" : 4.596954941749573,
+      "new" : 4.700222015380859,
+      "previous app" : 0.8449490070343018
+    },
+    "10_comb_narrow_teeth" : {
+      "Apple model only" : 0.3879270553588867,
+      "BiRefNet only" : 4.04775607585907,
+      "edges: radius 3" : 6.7692179679870605,
+      "edges: radius 3, tight levels" : 7.657369017601013,
+      "edges: radius 8, finer eps" : 6.561269044876099,
+      "edges: tight levels" : 6.2582221031188965,
+      "new" : 6.787608027458191,
+      "previous app" : 0.8412399291992188
+    },
+    "11_red_shirt_24mp" : {
+      "Apple model only" : 0.36864805221557617,
+      "BiRefNet only" : 5.840451002120972,
+      "edges: radius 3" : 5.855430960655212,
+      "edges: radius 3, tight levels" : 5.011043071746826,
+      "edges: radius 8, finer eps" : 7.987171053886414,
+      "edges: tight levels" : 5.181140065193176,
+      "new" : 5.528221964836121,
+      "previous app" : 3.6056400537490845
+    },
+    "12_striped_shirt_on_carpet" : {
+      "Apple model only" : 0.5295839309692383,
+      "BiRefNet only" : 2.927506923675537,
+      "edges: radius 3" : 3.8729079961776733,
+      "edges: radius 3, tight levels" : 4.845754981040955,
+      "edges: radius 8, finer eps" : 4.051275014877319,
+      "edges: tight levels" : 5.360818028450012,
+      "new" : 4.49336302280426,
+      "previous app" : 2.0194889307022095
+    },
+    "13_leather_vest_cropped_lining" : {
+      "Apple model only" : 0.4625929594039917,
+      "BiRefNet only" : 6.153895020484924,
+      "edges: radius 3" : 6.144971013069153,
+      "edges: radius 3, tight levels" : 6.286597967147827,
+      "edges: radius 8, finer eps" : 7.774515986442566,
+      "edges: tight levels" : 6.438045024871826,
+      "new" : 7.00485098361969,
+      "previous app" : 1.1648889780044556
+    },
+    "14_shirt_closeup_fills_frame" : {
+      "BiRefNet only" : 5.7013760805130005
+    },
+    "15_shirt_cut_off_by_frame" : {
+      "Apple model only" : 0.2857109308242798,
+      "BiRefNet only" : 2.807007074356079,
+      "edges: radius 3" : 6.094483017921448,
+      "edges: radius 3, tight levels" : 6.364114046096802,
+      "edges: radius 8, finer eps" : 5.619626045227051,
+      "edges: tight levels" : 3.468993067741394,
+      "new" : 5.55001699924469,
+      "previous app" : 1.3233239650726318
+    },
+    "16_vest_closeup_corners" : {
+      "Apple model only" : 0.4647289514541626,
+      "BiRefNet only" : 9.861585021018982,
+      "previous app" : 1.9604990482330322
+    },
+    "R_columbia_anorak_arms_out_concrete" : {
+      "Apple model only" : 0.5690460205078125,
+      "BiRefNet only" : 3.3331810235977173,
+      "edges: radius 3" : 4.755282998085022,
+      "edges: radius 3, tight levels" : 5.720417022705078,
+      "edges: radius 8, finer eps" : 4.591993927955627,
+      "edges: tight levels" : 4.0614529848098755,
+      "new" : 4.558247089385986,
+      "previous app" : 1.308542013168335
+    },
+    "R_columbia_anorak_front_concrete" : {
+      "Apple model only" : 0.5078219175338745,
+      "BiRefNet only" : 3.3570979833602905,
+      "edges: radius 3" : 3.9360750913619995,
+      "edges: radius 3, tight levels" : 3.9969459772109985,
+      "edges: radius 8, finer eps" : 3.84743595123291,
+      "edges: tight levels" : 4.029754042625427,
+      "new" : 4.096345067024231,
+      "previous app" : 1.0997869968414307
+    },
+    "R_columbia_cuff_closeup_tape" : {
+      "Apple model only" : 0.3977099657058716,
+      "BiRefNet only" : 4.800563931465149,
+      "edges: radius 3" : 4.248663067817688,
+      "edges: radius 3, tight levels" : 4.5477529764175415,
+      "edges: radius 8, finer eps" : 3.624642014503479,
+      "edges: tight levels" : 4.026234030723572,
+      "new" : 4.833277940750122,
+      "previous app" : 1.3460429906845093
+    },
+    "R_columbia_hem_closeup_tape" : {
+      "BiRefNet only" : 6.807613015174866,
+      "edges: radius 3" : 7.248255014419556,
+      "edges: radius 3, tight levels" : 8.68228805065155,
+      "edges: radius 8, finer eps" : 6.3573960065841675,
+      "edges: tight levels" : 6.071119070053101,
+      "new" : 6.571844935417175
+    },
+    "R_columbia_side_closeup_tape" : {
+      "Apple model only" : 0.5849469900131226,
+      "BiRefNet only" : 6.361982107162476,
+      "edges: radius 3" : 9.020794987678528,
+      "edges: radius 3, tight levels" : 7.526600003242493,
+      "edges: radius 8, finer eps" : 7.873865008354187,
+      "edges: tight levels" : 7.863458037376404,
+      "new" : 6.8429670333862305,
+      "previous app" : 1.4881130456924438
+    },
+    "R_michigan_cuff_tape" : {
+      "Apple model only" : 0.5160080194473267,
+      "BiRefNet only" : 3.61606502532959,
+      "edges: radius 3" : 4.478953957557678,
+      "edges: radius 3, tight levels" : 3.4112759828567505,
+      "edges: radius 8, finer eps" : 3.1832770109176636,
+      "edges: tight levels" : 4.286419987678528,
+      "new" : 3.804179072380066,
+      "previous app" : 0.9642829895019531
+    },
+    "R_michigan_front_closeup_tape" : {
+      "BiRefNet only" : 4.49686598777771,
+      "edges: radius 3" : 7.105692982673645,
+      "edges: radius 3, tight levels" : 5.2562079429626465,
+      "edges: radius 8, finer eps" : 4.252737998962402,
+      "edges: tight levels" : 7.064291954040527,
+      "new" : 5.5723419189453125
+    },
+    "R_michigan_jacket_back_concrete" : {
+      "Apple model only" : 0.38942205905914307,
+      "BiRefNet only" : 2.747107982635498,
+      "edges: radius 3" : 3.1733899116516113,
+      "edges: radius 3, tight levels" : 4.528658032417297,
+      "edges: radius 8, finer eps" : 3.7865140438079834,
+      "edges: tight levels" : 2.9816070795059204,
+      "new" : 5.291826009750366,
+      "previous app" : 0.704442024230957
+    },
+    "R_michigan_jacket_front_open_collar" : {
+      "Apple model only" : 0.4202929735183716,
+      "BiRefNet only" : 3.1987240314483643,
+      "edges: radius 3" : 3.6069740056991577,
+      "edges: radius 3, tight levels" : 3.6433870792388916,
+      "edges: radius 8, finer eps" : 3.965954899787903,
+      "edges: tight levels" : 3.8678120374679565,
+      "new" : 4.376820087432861,
+      "previous app" : 1.1705390214920044
+    },
+    "R_michigan_sleeve_stripes_tape" : {
+      "BiRefNet only" : 5.044533014297485,
+      "edges: radius 3" : 7.376044034957886,
+      "edges: radius 3, tight levels" : 6.847077965736389,
+      "edges: radius 8, finer eps" : 6.165802955627441,
+      "edges: tight levels" : 5.480286955833435,
+      "new" : 5.670753002166748
+    },
+    "R_michigan_underarm_closeup" : {
+      "BiRefNet only" : 4.841795921325684,
+      "edges: radius 3" : 5.796424984931946,
+      "edges: radius 3, tight levels" : 5.5480769872665405,
+      "edges: radius 8, finer eps" : 5.640868067741394,
+      "edges: tight levels" : 5.726243019104004,
+      "new" : 6.996438026428223
+    }
+  }
+}
