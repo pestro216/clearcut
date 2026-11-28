@@ -424,3 +424,23 @@ slightly (0.51 to 0.55%). Not measured: time and memory on the iPhone 11 (each n
 there, so dropping a pass should save that much per normal photo); thermal behaviour in long
 batches; the Neural Engine stays off. Next speed step if needed: spread matting and the box blurs
 over the phone's cores (0.6 to 2 s per photo on the Mac).
+
+**Quality run 61, matting on all cores (`Core/Parallel.swift`).** The box blurs, guided filter,
+colour evidence and foreground colour step now run in bands of rows (columns for the vertical
+blur pass) across the cores. Each band does the one-thread arithmetic in the same order, so the
+output is the same bit for bit. Each full-resolution pixel works out its sample weights once for
+all 18 maps instead of once per map; the background-distance map is made once instead of twice;
+the false-hole check judges each of its 4,096 colour bins once instead of once per pixel. No new
+image-sized buffers, so no extra memory on the iPhone 11. A unit test runs a busy scene on one
+thread and on several and requires identical alpha and colours. Run 61: all 189 score lines
+identical to run 60. Time per photo on GitHub's Mac, mean of 24 scenes:
+
+| | Run 60 | Run 61 |
+|---|---|---|
+| Matting (`secMatting`) | 0.83 s (0.60 to 1.70) | 0.49 s (0.25 to 0.92) |
+| Foreground colour (`secForeground`) | 0.64 s (0.14 to 2.40) | 0.30 s (0.08 to 0.83) |
+| Network and Apple's finder (`secSegment`, unchanged code) | 3.26 s | 4.46 s |
+
+The machine was slower overall this run (unchanged network code took 37% longer), so the real
+saving is if anything larger than shown. The 24 MP red shirt: matting 1.70 to 0.92 s, colour
+2.40 to 0.83 s. Not yet measured on the iPhone 11 (6 cores, 2 of them fast).
