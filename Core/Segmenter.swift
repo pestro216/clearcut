@@ -32,6 +32,9 @@ public enum Segmenter {
     /// At or above this overlap with Apple's subject finder, a first pass that touches the frame
     /// is trusted without the canvas passes.
     static let appleConfirms: Float = 0.95
+    /// Below this agreement Apple's model may be seeing a whole item where the network kept only
+    /// scraps of it (see `segment`).
+    static let appleScraps: Float = 0.3
     /// The detail crop runs only when it covers less than this share of the photo.
     public static let zoomMaxShare: CGFloat = 0.5
 
@@ -177,6 +180,17 @@ public enum Segmenter {
                 notes["mirroredCanvas"] = 1
             }
         }
+        // Scraps inside a whole: the network kept only seams and print (a white jacket filling the
+        // frame on a white sheet or plaster, surface matrix close-ups 2: 2 to 3% of the frame)
+        // while Apple's model saw the whole item (60%, the true share). Apple's outline is used
+        // when it is much larger, holds most of what the network kept, and what it adds doesn't
+        // look like the surface that remains (the canvas test).
+        var appleTookOver = false
+        if let vision, let small, (agreement ?? 1) < appleScraps, appleSeesTheWhole(network: prob, apple: vision, image: small) {
+            for i in 0..<prob.count { prob.data[i] = max(prob.data[i], vision.data[i]) }
+            appleTookOver = true
+        }
+        notes["appleTookOver"] = appleTookOver ? 1 : 0
         guard prob.data.contains(where: { $0 > 0.5 }) else { return nil }
         var zoomed = false
         if zoom, let box = bbox(prob, threshold: 0.5) {
@@ -403,6 +417,22 @@ public enum Segmenter {
             if dB > 0.5 * dA && dB > 2 / 4096 { surfaceLike += 1 }
         }
         return Float(surfaceLike) < 0.4 * Float(added) ? .accept : .reject
+    }
+
+    /// True when Apple's outline is at least four times the network's, holds at least 70% of
+    /// what the network kept, and what it adds doesn't look like the surface that remains.
+    /// Holding the network's scraps is the guard against Apple's model taking the surface in a
+    /// close-up: the scraps (seams, print) lie on the item, not on the surface.
+    static func appleSeesTheWhole(network: Plane, apple: Plane, image: RGBAImage) -> Bool {
+        guard network.count == apple.count, network.count > 0 else { return false }
+        var netPx = 0, applePx = 0, inside = 0
+        for i in 0..<network.count {
+            let a = network.data[i] > 0.5, b = apple.data[i] > 0.5
+            if a { netPx += 1; if b { inside += 1 } }
+            if b { applePx += 1 }
+        }
+        return applePx >= 4 * max(1, netPx) && inside * 10 >= netPx * 7
+            && acceptCanvas(plain: network, wide: apple, image: image) == .accept
     }
 
     /// Intersection over union of two maps' item areas (above 0.5).

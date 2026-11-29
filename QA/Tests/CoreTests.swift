@@ -138,6 +138,29 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(why.hasPrefix("Hard to tell"))
     }
 
+    func testAppleOutlineReplacesScrapsOnlyWhenItHoldsThem() {
+        // A white item (x < 120) on a light grey textured surface. The network kept only two seam
+        // lines inside the item; Apple's model saw the whole item.
+        let w = 200, h = 160
+        var img = RGBAImage(width: w, height: h, fill: (205, 200, 195))
+        for y in 0..<h { for x in 0..<w {
+            let p = (y * w + x) * 4
+            if x < 120 { img.pixels[p] = 245; img.pixels[p + 1] = 245; img.pixels[p + 2] = 243 }
+            else if (x * 7 + y * 13) % 5 == 0 { img.pixels[p] = 185; img.pixels[p + 1] = 180; img.pixels[p + 2] = 176 }
+        } }
+        var scraps = Plane(width: w, height: h), whole = Plane(width: w, height: h), surface = Plane(width: w, height: h)
+        for y in 0..<h { for x in 0..<w {
+            if (x == 40 || x == 80) && y > 10 && y < 150 { scraps.data[y * w + x] = 1 }
+            if x < 120 { whole.data[y * w + x] = 1 }
+            if x >= 120 { surface.data[y * w + x] = 1 }
+        } }
+        XCTAssertTrue(Segmenter.appleSeesTheWhole(network: scraps, apple: whole, image: img))
+        // Apple's model taking the surface instead: it doesn't hold the seams the network kept.
+        XCTAssertFalse(Segmenter.appleSeesTheWhole(network: scraps, apple: surface, image: img))
+        // Nor is an outline taken that is no bigger than what the network kept.
+        XCTAssertFalse(Segmenter.appleSeesTheWhole(network: whole, apple: whole, image: img))
+    }
+
     // MARK: Shadows
 
     func testShadowFallsOutsideTheItemAndScalesWithThickness() throws {
