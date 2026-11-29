@@ -88,15 +88,15 @@
     "missedItem" : 0.02306144332319805
   },
   "10_comb_narrow_teeth" : {
-    "bandMAE" : 0.19413272263512638,
-    "boundaryF" : 0.8783380554501139,
-    "connectivity" : 109.6820835788846,
-    "edgeDeltaE" : 11.593843290887083,
-    "edgeDeltaE95" : 46.64495280731156,
-    "gradient" : 12.048887786858852,
-    "iou" : 0.8318985273010168,
-    "keptBackground" : 0.1393822373924859,
-    "missedItem" : 0.05214959468025348
+    "bandMAE" : 0.06886512856394418,
+    "boundaryF" : 0.9636907808815703,
+    "connectivity" : 29.85781912827492,
+    "edgeDeltaE" : 5.047227099769178,
+    "edgeDeltaE95" : 11.764784627552832,
+    "gradient" : 4.565317684933579,
+    "iou" : 0.9520223886517353,
+    "keptBackground" : 0.017710729335048865,
+    "missedItem" : 0.031116600501947148
   },
   "11_red_shirt_24mp" : {
     "bandMAE" : 0.05519308159949863,
@@ -154,26 +154,26 @@
     "missedItem" : 0.0004600648585218843
   },
   "R_columbia_anorak_front_concrete" : {
-    "bandMAE" : 0.19875209924564685,
-    "boundaryF" : 0.7469291939630899,
-    "connectivity" : 28.04156484645605,
-    "edgeDeltaE" : 12.486671377519823,
-    "edgeDeltaE95" : 42.89934821186719,
-    "gradient" : 10.323101262342703,
-    "iou" : 0.9921616432196478,
-    "keptBackground" : 0.007243652600668365,
-    "missedItem" : 0.0006514825131607277
+    "bandMAE" : 0.20585468484024502,
+    "boundaryF" : 0.6874477812618403,
+    "connectivity" : 40.86703151935339,
+    "edgeDeltaE" : 12.826858824319668,
+    "edgeDeltaE95" : 42.870954050054706,
+    "gradient" : 12.050581791951439,
+    "iou" : 0.9868623467279939,
+    "keptBackground" : 0.007006783673223511,
+    "missedItem" : 0.00622292229323332
   },
   "R_columbia_cuff_closeup_tape" : {
-    "bandMAE" : 0.25556917628779985,
-    "boundaryF" : 0.5463148221671303,
-    "connectivity" : 70.29157135152816,
-    "edgeDeltaE" : 13.510764119421125,
-    "edgeDeltaE95" : 43.16648971627982,
-    "gradient" : 15.138562170049108,
-    "iou" : 0.9797326979660133,
-    "keptBackground" : 0.020338519341448466,
-    "missedItem" : 0.0003409896069555239
+    "bandMAE" : 0.29687237140960826,
+    "boundaryF" : 0.3926516857841415,
+    "connectivity" : 194.05538165676595,
+    "edgeDeltaE" : 14.787090198979277,
+    "edgeDeltaE95" : 43.15075300752493,
+    "gradient" : 19.49373743918725,
+    "iou" : 0.9364476772356244,
+    "keptBackground" : 0.01828926145037788,
+    "missedItem" : 0.04642538636081415
   },
   "R_columbia_hem_closeup_tape" : {
     "bandMAE" : 0.1654852647212971,
