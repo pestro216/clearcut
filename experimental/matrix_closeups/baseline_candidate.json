@@ -374,15 +374,15 @@
     "missedItem" : 0.8726872307416637
   },
   "M_white_plaster__jacket_white_closeup" : {
-    "bandMAE" : 0.4649587939156018,
-    "boundaryF" : 0.16552665245096865,
-    "connectivity" : 2493.667732614577,
-    "edgeDeltaE" : 29.96867529184606,
-    "edgeDeltaE95" : 61.8149180529789,
-    "gradient" : 17.449919959842855,
-    "iou" : 0.028626256398173514,
-    "keptBackground" : 0.0015043147055477304,
-    "missedItem" : 0.9713306807033619
+    "bandMAE" : 0.11408063310684423,
+    "boundaryF" : 0.8079381834200569,
+    "connectivity" : 14.74886849361658,
+    "edgeDeltaE" : 7.605406835880067,
+    "edgeDeltaE95" : 25.544693928455256,
+    "gradient" : 3.3624278816535482,
+    "iou" : 0.9970974611776824,
+    "keptBackground" : 0.0011810038801129748,
+    "missedItem" : 0.0017249628518159993
   },
   "M_white_plaster__tee_white_closeup" : {
     "bandMAE" : 0.499548925271215,

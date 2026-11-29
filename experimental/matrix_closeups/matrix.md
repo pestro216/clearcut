@@ -1,8 +1,8 @@
 # Surface and colour matrix
 
-**All 85 scenes:** 41% good (overlap 0.95 or more), 58% unusable (under 0.85).
+**All 85 scenes:** 42% good (overlap 0.95 or more), 56% unusable (under 0.85).
 
-**Safety net:** of the 50 weak results, the app flagged 45 for a look (90%). It also flagged 12 of 35 good results (false alarms).
+**Safety net:** of the 49 weak results, the app flagged 44 for a look (90%). It also flagged 13 of 36 good results (false alarms).
 
 ## Random setups (40)
 
@@ -32,7 +32,7 @@ Any surface, any colour, uneven light. Mean overlap 0.652; 21 good, 1 weak, 18 u
 
 ## Fixed grid
 
-45 scenes. Mean overlap 0.413. 31 under 0.95, 31 under 0.85 (unusable).
+45 scenes. Mean overlap 0.434. 30 under 0.95, 30 under 0.85 (unusable).
 
 Overlap of the app's cutout with the true cutout, 1 is perfect. Bold: under 0.95. "check": the app flagged the photo for a look.
 
@@ -90,7 +90,6 @@ Overlap of the app's cutout with the true cutout, 1 is perfect. Bold: under 0.95
 | M_white_sheet__tee_black_closeup | 0.000 | 99.96% | 65.38% | [sheet](sheet_M_white_sheet__tee_black_closeup.jpg) |
 | M_grey_towel__tee_black_closeup | 0.000 | 99.94% | 65.38% | [sheet](sheet_M_grey_towel__tee_black_closeup.jpg) |
 | M_white_sheet__jacket_white_closeup | 0.021 | 97.85% | 0.06% | [sheet](sheet_M_white_sheet__jacket_white_closeup.jpg) |
-| M_white_plaster__jacket_white_closeup | 0.029 | 97.13% | 0.15% | [sheet](sheet_M_white_plaster__jacket_white_closeup.jpg) |
 | M_dark_wood__tee_navy_closeup | 0.033 | 94.55% | 65.40% | [sheet](sheet_M_dark_wood__tee_navy_closeup.jpg) |
 | M_floral_pattern__tee_navy_closeup | 0.037 | 93.81% | 65.40% | [sheet](sheet_M_floral_pattern__tee_navy_closeup.jpg) |
 | M_pink_carpet__tee_pink_closeup | 0.039 | 96.13% | 0.36% | [sheet](sheet_M_pink_carpet__tee_pink_closeup.jpg) |
@@ -110,6 +109,7 @@ Overlap of the app's cutout with the true cutout, 1 is perfect. Bold: under 0.95
 | M_white_plaster__tee_white_closeup | 0.538 | 10.96% | 65.40% | [sheet](sheet_M_white_plaster__tee_white_closeup.jpg) |
 | M_denim__tee_grey_closeup | 0.585 | 3.30% | 65.39% | [sheet](sheet_M_denim__tee_grey_closeup.jpg) |
 | M_marble__tee_black_closeup | 0.594 | 1.76% | 65.36% | [sheet](sheet_M_marble__tee_black_closeup.jpg) |
+| M_pink_carpet__jacket_pink_closeup | 0.840 | 0.04% | 18.98% | [sheet](sheet_M_pink_carpet__jacket_pink_closeup.jpg) |
 
 ## Why no cutout
 
@@ -127,6 +127,6 @@ Overlap of the app's cutout with the true cutout, 1 is perfect. Bold: under 0.95
 | X_022__trousers_closeup | Nothing to remove, the item fills the photo |
 | X_031__trousers_closeup | Nothing to remove, the item fills the photo |
 
-Peak memory of the whole benchmark process: 4853 MB.
+Peak memory of the whole benchmark process: 4852 MB.
 
 No baseline yet; baseline_candidate.json can be committed as QA/baseline.json.
