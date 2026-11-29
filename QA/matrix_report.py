@@ -124,5 +124,20 @@ def main(path, scenes=None):
             print(f"| {n} | {v:.3f} | {r['missed']} | {r['kept']} | [sheet](sheet_{n}.jpg) |")
 
 
+def why_none(path):
+    """The cutbench's table of why no cutout was produced, passed through as it is."""
+    out, on = [], False
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("## Why no cutout"):
+            on = True
+        elif on and line.startswith("## "):
+            break
+        if on:
+            out.append(line.rstrip("\n"))
+    if out:
+        print("\n" + "\n".join(out))
+
+
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
+    why_none(sys.argv[1])

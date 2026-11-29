@@ -10,6 +10,7 @@ shadow, lens softness, noise and JPEG, like QA/make_testset.py, so the exact ans
 Scene names: M_<surface>__<item>_<colour>_<size>. Deterministic.
 
   python3 QA/make_matrix.py OUTDIR
+  python3 QA/make_matrix.py OUTDIR --closeups N [SURFACE ...]   (close-ups only, quick)
 """
 import os, sys
 import numpy as np
@@ -92,15 +93,40 @@ def real_jacket(w, h):
     return A, F
 
 
-def item(kind, colour, seed, w, h, rgb=None, pattern="quatrefoil_jacquard_fabric"):
-    """Alpha and colours of an item filling about 80% of a w x h frame. `colour` names an entry of
-    COLOURS; or pass colour=None with `rgb` for any colour, or with rgb=None for `pattern`."""
+CLOSE = 2.2  # close-ups: the phone is 2.2x nearer, so item and surface look 2.2x bigger
+
+
+def sharp_tile(pid, w, h, scale, zoom=1.0):
+    """A texture tiled at `scale` (relative to the 1k scan), magnified by `zoom`. Magnified
+    textures come from the 2k scan, so a close-up shows sharp weave as a real close-up does,
+    not a blurry blow-up."""
+    if zoom == 1.0:
+        return tile(texture(pid), w, h, scale)
+    return tile(texture(pid, "2k"), w, h, scale * zoom / 2)
+
+
+def hem(a, px, seed):
+    """Stitching a little inside the item's edge, the cue that tells a person (and a model) where
+    a garment ends when the fabric and the surface look alike."""
+    d = ndimage.distance_transform_edt(a > 0.5)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    on = (np.abs(d - px) < max(1.5, px * 0.08)) & (((xx + yy) // max(4, int(px * 0.35))) % 2 == 0)
+    fold = 1 - 0.10 * np.exp(-((d - px * 1.6) / (px * 0.5)) ** 2)  # the hem's turned-over edge
+    return (np.where(on, 0.72, 1.0) * fold).astype(np.float32)[..., None]
+
+
+def item(kind, colour, seed, w, h, rgb=None, pattern="quatrefoil_jacquard_fabric", zoom=1.0):
+    """Alpha and colours of an item filling about 80% of a w x h frame, or of the frame magnified
+    by `zoom` (a close-up crops a window from it). `colour` names an entry of COLOURS; or pass
+    colour=None with `rgb` for any colour, or with rgb=None for `pattern`."""
     if colour is not None:
         rgb = COLOURS[colour]
+    W2, H2 = int(w * zoom), int(h * zoom)
     if kind == "jacket":
-        a, f = real_jacket(w, h)
+        a, f = real_jacket(W2, H2)
+        w, h = W2, H2
         if rgb is None:
-            pat = tile(texture(pattern), w, h, 0.8)
+            pat = sharp_tile(pattern, w, h, 0.8, zoom)
             lum = f.mean(axis=2, keepdims=True) / max(1e-3, f[a > 0.5].mean())
             f = np.clip(pat * lum, 0, 1)
         else:
@@ -109,9 +135,14 @@ def item(kind, colour, seed, w, h, rgb=None, pattern="quatrefoil_jacquard_fabric
     draw = {"tee": lambda d, s: shirt(d, s, w, h), "trousers": lambda d, s: trousers(d, s, w, h),
             "bag": lambda d, s: bag(d, s, w, h)}[kind]
     a = mask_from_drawing(w, h, draw)
-    tex = tile(texture(FABRIC[kind]), w, h, 0.6)
-    f = tile(texture(pattern), w, h, 0.8) if rgb is None else tint(tex, rgb)
+    if zoom != 1.0:  # the outline scales smoothly; texture and stitching are drawn at full size
+        a = np.clip(ndimage.zoom(a, (H2 / h, W2 / w), order=1), 0, 1)
+    w, h = a.shape[1], a.shape[0]
+    tex = sharp_tile(FABRIC[kind], w, h, 0.6, zoom)
+    f = sharp_tile(pattern, w, h, 0.8, zoom) if rgb is None else tint(tex, rgb)
     f = f * shading(a, 0.22) * wrinkles(seed, h, w)
+    if zoom != 1.0:
+        f = f * hem(a, 0.012 * w, seed)
     return a, np.clip(f, 0, 1)
 
 
@@ -130,20 +161,25 @@ def place(a, f, size, seed):
         y0, x0 = int(rng.uniform(0.1, 0.5) * H), int(rng.uniform(0.1, 0.5) * W)
         A[y0:y0 + sh, x0:x0 + sw], F[y0:y0 + sh, x0:x0 + sw] = a2, f2
         return A, F
-    # close-up: scale up 2.2x and take a window whose top-left corner sits inside the item
-    k = 2.2
-    big_a = ndimage.zoom(a, k, order=1)
-    big_f = np.stack([ndimage.zoom(f[..., c], k, order=1) for c in range(3)], axis=2)
-    ys, xs = np.nonzero(big_a > 0.5)
-    cy, cx = int(ys.mean()), int(xs.max() - 0.35 * W)  # surface shows along the right edge
-    y0 = max(0, min(big_a.shape[0] - H, cy - H // 2))
-    x0 = max(0, min(big_a.shape[1] - W, cx - W // 2))
-    return big_a[y0:y0 + H, x0:x0 + W].copy(), big_f[y0:y0 + H, x0:x0 + W].copy()
+    # close-up: a and f come from item(..., zoom=CLOSE). Take the window, level with the item's
+    # middle, where the item covers about 60% of the frame and the surface shows down one side,
+    # as in a real close-up of a cuff, hem or side seam.
+    ys, xs = np.nonzero(a > 0.5)
+    y0 = max(0, min(a.shape[0] - H, int(ys.mean()) - H // 2))
+    band = a[y0:y0 + H] > 0.5
+    cols = band.sum(0).astype(np.float64)
+    best = None
+    for x0 in range(0, a.shape[1] - W + 1, 20):
+        cover = cols[x0:x0 + W].sum() / (W * H)
+        if band[:, x0 + W - 40:x0 + W].mean() < 0.5 and (best is None or abs(cover - 0.6) < best[0]):
+            best = (abs(cover - 0.6), x0)
+    x0 = best[1] if best else max(0, a.shape[1] - W)
+    return a[y0:y0 + H, x0:x0 + W].copy(), f[y0:y0 + H, x0:x0 + W].copy()
 
 
-def surface(name):
+def surface(name, zoom=1.0):
     pid, scale, rgb, amount = SURFACES[name]
-    bg = tile(texture(pid), W, H, scale)
+    bg = sharp_tile(pid, W, H, scale, zoom)
     return tint(bg, rgb, amount) if rgb is not None else bg
 
 
@@ -199,18 +235,19 @@ def lighting(rng, h, w):
     return (k[..., None] * cast[None, None, :]) * rng.uniform(0.75, 1.1)
 
 
-def random_scenes(out, n, first_seed=5000):
+def random_scenes(out, n, first_seed=5000, force_size=None, prefix="X"):
     for k in range(n):
         seed = first_seed + k
         rng = np.random.default_rng(seed)
         sid = ANY_SURFACE[rng.integers(len(ANY_SURFACE))]
-        bg = tile(texture(sid), W, H, rng.uniform(0.6, 2.0))
+        bg_scale = rng.uniform(0.6, 2.0)
+        bg = tile(texture(sid), W, H, bg_scale)
         recolour = rng.random() < 0.5
         if recolour:  # any shade: pale pink to near black
-            bg = tint(bg, hls_rgb(rng.random(), rng.uniform(0.05, 0.92), rng.uniform(0, 0.8)), rng.uniform(0.6, 0.95))
+            shade = (hls_rgb(rng.random(), rng.uniform(0.05, 0.92), rng.uniform(0, 0.8)), rng.uniform(0.6, 0.95))
+            bg = tint(bg, *shade)
         light = lighting(rng, H, W)
-        bg = np.clip(bg * light, 0, 1)
-        mean = bg.reshape(-1, 3).mean(0)
+        mean = np.clip(bg * light, 0, 1).reshape(-1, 3).mean(0)
         kind = ITEMS[rng.integers(len(ITEMS))]
         r = rng.random()
         if r < 0.4:  # deliberately close to the surface colour
@@ -221,7 +258,14 @@ def random_scenes(out, n, first_seed=5000):
             rgb, how = None, "patterned"
         pattern = PATTERNS[rng.integers(len(PATTERNS))]
         size = ["normal", "normal", "normal", "small", "closeup"][rng.integers(5)]
-        a, f = item(kind, None, seed, W, H, rgb=rgb, pattern=pattern)
+        size = force_size or size
+        zoom = CLOSE if size == "closeup" else 1.0
+        if zoom != 1.0:  # nearer the surface too: its texture looks bigger
+            bg = sharp_tile(sid, W, H, bg_scale, zoom)
+            if recolour:
+                bg = tint(bg, *shade)
+        bg = np.clip(bg * light, 0, 1)
+        a, f = item(kind, None, seed, W, H, rgb=rgb, pattern=pattern, zoom=zoom)
         if size == "normal" and rng.random() < 0.6:  # not always square to the frame
             ang = rng.uniform(-25, 25)
             a = np.clip(ndimage.rotate(a, ang, reshape=False, order=1), 0, 1)
@@ -233,7 +277,7 @@ def random_scenes(out, n, first_seed=5000):
         shadow = (rng.uniform(0.1, 0.6), rng.uniform(0.004, 0.02), rng.uniform(0.0, 0.008))
         img, at = photograph(f, a, bg, seed, shadow=shadow)
         colour = "patterned" if rgb is None else "#%02x%02x%02x" % tuple(int(255 * c) for c in rgb)
-        save_case(out, f"X_{k:03d}__{kind}_{size}", img, at, f,
+        save_case(out, f"{prefix}_{k:03d}__{kind}_{size}", img, at, f,
                   {"what": f"{kind} ({colour}, {how}), {size}, on {sid.replace('_', ' ')}"
                            + (" recoloured" if recolour else ""), "surface": sid, "item": kind, "size": size,
                    "colour": colour, "how": how})
@@ -244,7 +288,8 @@ def main(out):
     if len(sys.argv) > 2 and sys.argv[2] == "--random":  # random setups only: --random N
         random_scenes(out, int(sys.argv[3]))
         return
-    only = set(sys.argv[2:])  # optional: limit to some surfaces, for a quick local look
+    closeups = len(sys.argv) > 2 and sys.argv[2] == "--closeups"  # close-ups only: --closeups N [surfaces]
+    only = set(sys.argv[4:] if closeups else sys.argv[2:])  # optional: limit to some surfaces
     seed = 100
     for si, sname in enumerate(SURFACES):
         if only and sname not in only:
@@ -253,17 +298,24 @@ def main(out):
         jobs = [(ITEMS[(si + ci) % len(ITEMS)], c, "normal") for ci, c in enumerate(COLOURS)]
         same, far = closest_colour(bg), farthest_colour(bg)
         jobs += [("bag", same, "small"), ("jacket", same, "closeup"), ("tee", far, "closeup")]
+        if closeups:  # and the tee in the surface's own colour, the hardest close-up
+            jobs += [("tee", same, "closeup")]
         for kind, colour, size in jobs:
             seed += 1
-            a, f = item(kind, colour, seed, W, H)
+            if closeups and size != "closeup":
+                continue
+            zoom = CLOSE if size == "closeup" else 1.0
+            a, f = item(kind, colour, seed, W, H, zoom=zoom)
             a, f = place(a, f, size, seed)
             if a.max() < 0.5:
                 continue
-            img, at = photograph(f, a, bg, seed)
+            img, at = photograph(f, a, surface(sname, zoom) if zoom != 1.0 else bg, seed)
             save_case(out, f"M_{sname}__{kind}_{colour}_{size}", img, at, f,
                       {"what": f"{colour} {kind}, {size}, on {sname.replace('_', ' ')}", "surface": sname,
                        "item": kind, "colour": colour, "size": size, "same_as_surface": colour == same})
-    if not only:
+    if closeups:
+        random_scenes(out, int(sys.argv[3]), first_seed=7000, force_size="closeup", prefix="X")
+    elif not only:
         random_scenes(out, int(os.environ.get("MATRIX_RANDOM", "160")))
 
 

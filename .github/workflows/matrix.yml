@@ -8,9 +8,14 @@ on:
     branches: [experimental-cutout]
     paths: ['Core/**', 'QA/make_matrix.py', 'QA/make_testset.py', 'QA/matrix_report.py', 'QA/cutbench/**', '.github/workflows/matrix.yml']
   workflow_dispatch:
+    inputs:
+      closeups:
+        description: 'Close-ups only: how many random close-ups (empty runs the whole matrix)'
+        required: false
+        default: ''
 
 concurrency:
-  group: matrix-${{ github.ref }}
+  group: matrix-${{ github.ref }}-${{ inputs.closeups }}
   cancel-in-progress: true
 
 jobs:
@@ -41,9 +46,15 @@ jobs:
           restore-keys: textures-
 
       - name: Build matrix scenes
+        env:
+          CLOSEUPS: ${{ inputs.closeups }}
         run: |
           python3 -m pip install --quiet --break-system-packages numpy pillow scipy 2>/dev/null || python3 -m pip install --quiet numpy pillow scipy
-          python3 QA/make_matrix.py "$RUNNER_TEMP/matrix"
+          if [ -n "$CLOSEUPS" ]; then
+            python3 QA/make_matrix.py "$RUNNER_TEMP/matrix" --closeups "$CLOSEUPS"
+          else
+            python3 QA/make_matrix.py "$RUNNER_TEMP/matrix"
+          fi
 
       - name: Benchmark
         run: |
@@ -59,6 +70,9 @@ jobs:
 
       - name: Publish to the qa-results branch
         if: always()
+        env:
+          CLOSEUPS: ${{ inputs.closeups }}
         run: |
           mkdir -p qa_out
-          QA/publish.sh qa_out "experimental/matrix" "Surface matrix run ${{ github.run_number }}"
+          where="experimental/matrix"; [ -n "$CLOSEUPS" ] && where="experimental/matrix_closeups"
+          QA/publish.sh qa_out "$where" "Surface matrix run ${{ github.run_number }}"

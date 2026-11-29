@@ -164,6 +164,7 @@ report += "Generated \(ISO8601DateFormatter().string(from: Date())). Lower is be
 let surfaceCG = loadCG(URL(fileURLWithPath: "Clearcut/Backdrops/dark_wood.jpg"))
 let lightSurfaceCG = loadCG(URL(fileURLWithPath: "Clearcut/Backdrops/white_stucco.jpg"))
 var failedScenes: [String] = []
+var failedWhy: [String] = []
 let cases = ((try? fm.contentsOfDirectory(atPath: testset.path)) ?? []).filter { !$0.hasPrefix(".") }.sorted()
 let testBackdrop: (Float, Float, Float) = (0.36, 0.55, 0.30)   // green: makes halos obvious
 var peakMB = 0.0
@@ -191,7 +192,8 @@ for name in cases {
     for (mname, run) in methods {
         guard let o = try? run(cg, photo) else {
             print("\(name) \(mname): no result")
-            if mname == shipping { failedScenes.append(name) }
+            if mname == shipping { failedScenes.append(name); failedWhy.append(lastFailure.isEmpty ? "no item found" : lastFailure) }
+            lastFailure = ""
             continue
         }
         outputs[mname] = o
@@ -279,6 +281,8 @@ for (mname, _) in methods {
 }
 if !failedScenes.isEmpty {
     report += "\n**No cutout produced** (Apple's model found no subject; the app keeps these as originals and flags them): " + failedScenes.joined(separator: ", ") + ". Not included in the means above.\n"
+    report += "\n## Why no cutout\n\n| Scene | Reason |\n|---|---|\n"
+    for (n, why) in zip(failedScenes, failedWhy) { report += "| \(n) | \(why) |\n" }
 }
 report += "\nPeak memory of the whole benchmark process: \(fmt(peakMB, 0)) MB.\n"
 
