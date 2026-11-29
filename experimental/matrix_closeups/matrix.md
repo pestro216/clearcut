@@ -2,7 +2,7 @@
 
 **All 85 scenes:** 41% good (overlap 0.95 or more), 58% unusable (under 0.85).
 
-**Safety net:** of the 50 weak results, the app flagged 29 for a look (58%). It also flagged 8 of 35 good results (false alarms).
+**Safety net:** of the 50 weak results, the app flagged 45 for a look (90%). It also flagged 12 of 35 good results (false alarms).
 
 ## Random setups (40)
 
@@ -16,18 +16,18 @@ Any surface, any colour, uneven light. Mean overlap 0.652; 21 good, 1 weak, 18 u
 | X_022__trousers_closeup | trousers (#6f8c39, close to the surface), closeup, on fabric pattern 07 | 0.000 | 100% |  | yes | [sheet](sheet_X_022__trousers_closeup.jpg) |
 | X_031__trousers_closeup | trousers (#056266, any colour), closeup, on brown floor tiles | 0.000 | 100% |  | yes | [sheet](sheet_X_031__trousers_closeup.jpg) |
 | X_027__trousers_closeup | trousers (#262422, close to the surface), closeup, on fine grained wood | 0.001 | 99.88% | 8.95% | yes | [sheet](sheet_X_027__trousers_closeup.jpg) |
-| X_030__tee_closeup | tee (#8e8262, close to the surface), closeup, on marble 01 | 0.038 | 93.77% | 65.40% | no | [sheet](sheet_X_030__tee_closeup.jpg) |
+| X_030__tee_closeup | tee (#8e8262, close to the surface), closeup, on marble 01 | 0.038 | 93.77% | 65.40% | yes | [sheet](sheet_X_030__tee_closeup.jpg) |
 | X_036__tee_closeup | tee (#31436d, close to the surface), closeup, on dirty carpet recoloured | 0.038 | 93.77% | 65.39% | yes | [sheet](sheet_X_036__tee_closeup.jpg) |
 | X_038__tee_closeup | tee (#837951, close to the surface), closeup, on tatami mat | 0.038 | 96.19% | 0.11% | yes | [sheet](sheet_X_038__tee_closeup.jpg) |
 | X_015__tee_closeup | tee (#beb35f, close to the surface), closeup, on polar fleece recoloured | 0.103 | 89.64% | 0.20% | yes | [sheet](sheet_X_015__tee_closeup.jpg) |
 | X_010__tee_closeup | tee (#071f78, close to the surface), closeup, on terry cloth | 0.105 | 84.16% | 51.26% | yes | [sheet](sheet_X_010__tee_closeup.jpg) |
-| X_005__tee_closeup | tee (#70675e, any colour), closeup, on crepe satin recoloured | 0.158 | 74.14% | 63.47% | no | [sheet](sheet_X_005__tee_closeup.jpg) |
-| X_026__tee_closeup | tee (#dcbebc, any colour), closeup, on rubber tiles | 0.295 | 51.16% | 65.29% | no | [sheet](sheet_X_026__tee_closeup.jpg) |
-| X_019__tee_closeup | tee (#d8f5e4, any colour), closeup, on grey cartago 01 recoloured | 0.519 | 14.16% | 65.39% | no | [sheet](sheet_X_019__tee_closeup.jpg) |
+| X_005__tee_closeup | tee (#70675e, any colour), closeup, on crepe satin recoloured | 0.158 | 74.14% | 63.47% | yes | [sheet](sheet_X_005__tee_closeup.jpg) |
+| X_026__tee_closeup | tee (#dcbebc, any colour), closeup, on rubber tiles | 0.295 | 51.16% | 65.29% | yes | [sheet](sheet_X_026__tee_closeup.jpg) |
+| X_019__tee_closeup | tee (#d8f5e4, any colour), closeup, on grey cartago 01 recoloured | 0.519 | 14.16% | 65.39% | yes | [sheet](sheet_X_019__tee_closeup.jpg) |
 | X_006__trousers_closeup | trousers (#320a84, any colour), closeup, on hessian 230 recoloured | 0.653 | 0.03% | 53.16% | no | [sheet](sheet_X_006__trousers_closeup.jpg) |
 | X_033__trousers_closeup | trousers (#c3a27f, close to the surface), closeup, on terlenka | 0.708 | 25.14% | 5.75% | yes | [sheet](sheet_X_033__trousers_closeup.jpg) |
 | X_017__trousers_closeup | trousers (#874b40, close to the surface), closeup, on leather red 02 recoloured | 0.780 | 21.80% | 0.30% | yes | [sheet](sheet_X_017__trousers_closeup.jpg) |
-| X_007__tee_closeup | tee (#93554e, close to the surface), closeup, on laminate floor | 0.825 | 0.02% | 21.13% | no | [sheet](sheet_X_007__tee_closeup.jpg) |
+| X_007__tee_closeup | tee (#93554e, close to the surface), closeup, on laminate floor | 0.825 | 0.02% | 21.13% | yes | [sheet](sheet_X_007__tee_closeup.jpg) |
 | X_035__trousers_closeup | trousers (#bc9796, close to the surface), closeup, on terlenka | 0.905 | 1.21% | 9.16% | yes | [sheet](sheet_X_035__trousers_closeup.jpg) |
 
 ## Fixed grid
@@ -62,15 +62,15 @@ Overlap of the app's cutout with the true cutout, 1 is perfect. Bold: under 0.95
 |---|---|---|---|
 | beige carpet |  | beige: **0.000 unusable** check | black: **0.000 unusable** check |
 | black velvet |  |  | black: **0.000 unusable** check |
-| dark wood |  |  | navy: **0.033 unusable** |
+| dark wood |  |  | navy: **0.033 unusable** check |
 | denim |  |  | grey: **0.585 unusable** check |
-| floral pattern |  |  | navy: **0.037 unusable** |
-| gingham |  |  | grey: **0.046 unusable** |
+| floral pattern |  |  | navy: **0.037 unusable** check |
+| gingham |  |  | grey: **0.046 unusable** check |
 | grey concrete |  |  | grey: **0.133 unusable** |
 | grey towel |  |  | grey: **0.095 unusable** check |
-| light wood |  |  | navy: **0.063 unusable** |
+| light wood |  |  | navy: **0.063 unusable** check |
 | marble |  |  | beige: **0.125 unusable** check |
-| navy bedding |  |  | navy: **0.113 unusable** |
+| navy bedding |  |  | navy: **0.113 unusable** check |
 | pink carpet |  |  | pink: **0.039 unusable** check |
 | red blanket |  |  | red: **0.000 unusable** check |
 | white plaster |  |  | white: **0.538 unusable** check |
@@ -127,6 +127,6 @@ Overlap of the app's cutout with the true cutout, 1 is perfect. Bold: under 0.95
 | X_022__trousers_closeup | Nothing to remove, the item fills the photo |
 | X_031__trousers_closeup | Nothing to remove, the item fills the photo |
 
-Peak memory of the whole benchmark process: 4854 MB.
+Peak memory of the whole benchmark process: 4853 MB.
 
 No baseline yet; baseline_candidate.json can be committed as QA/baseline.json.

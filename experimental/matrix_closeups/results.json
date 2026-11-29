@@ -965,226 +965,226 @@
   },
   "timings" : {
     "M_beige_carpet__tee_beige_closeup" : {
-      "new" : 8.8125159740448
+      "new" : 6.841552972793579
     },
     "M_black_velvet__jacket_black_closeup" : {
-      "new" : 6.486478924751282
+      "new" : 6.364591002464294
     },
     "M_black_velvet__tee_white_closeup" : {
-      "new" : 7.189064979553223
+      "new" : 5.325806021690369
     },
     "M_dark_wood__jacket_navy_closeup" : {
-      "new" : 4.636560916900635
+      "new" : 4.004858016967773
     },
     "M_dark_wood__tee_navy_closeup" : {
-      "new" : 9.026491045951843
+      "new" : 7.379975914955139
     },
     "M_dark_wood__tee_white_closeup" : {
-      "new" : 9.80106794834137
+      "new" : 6.411571979522705
     },
     "M_denim__jacket_grey_closeup" : {
-      "new" : 8.902464985847473
+      "new" : 6.651550054550171
     },
     "M_denim__tee_grey_closeup" : {
-      "new" : 10.016950011253357
+      "new" : 7.540724992752075
     },
     "M_denim__tee_white_closeup" : {
-      "new" : 8.540548920631409
+      "new" : 6.8241599798202515
     },
     "M_floral_pattern__jacket_navy_closeup" : {
-      "new" : 6.602334976196289
+      "new" : 4.668091058731079
     },
     "M_floral_pattern__tee_navy_closeup" : {
-      "new" : 8.699777007102966
+      "new" : 7.400075078010559
     },
     "M_floral_pattern__tee_white_closeup" : {
-      "new" : 9.491488933563232
+      "new" : 6.758533000946045
     },
     "M_gingham__jacket_grey_closeup" : {
-      "new" : 6.438228964805603
+      "new" : 5.746844053268433
     },
     "M_gingham__tee_black_closeup" : {
-      "new" : 9.011033058166504
+      "new" : 7.095407962799072
     },
     "M_gingham__tee_grey_closeup" : {
-      "new" : 8.175226926803589
+      "new" : 6.866873025894165
     },
     "M_grey_concrete__jacket_grey_closeup" : {
-      "new" : 4.280131936073303
+      "new" : 3.3155280351638794
     },
     "M_grey_concrete__tee_grey_closeup" : {
-      "new" : 6.934805989265442
+      "new" : 4.7156959772109985
     },
     "M_grey_towel__jacket_grey_closeup" : {
-      "new" : 7.25490403175354
+      "new" : 4.759090065956116
     },
     "M_grey_towel__tee_black_closeup" : {
-      "new" : 12.154795050621033
+      "new" : 6.969994068145752
     },
     "M_grey_towel__tee_grey_closeup" : {
-      "new" : 11.271763920783997
+      "new" : 6.60030198097229
     },
     "M_light_wood__jacket_navy_closeup" : {
-      "new" : 5.095499038696289
+      "new" : 3.0097299814224243
     },
     "M_light_wood__tee_navy_closeup" : {
-      "new" : 8.371767044067383
+      "new" : 7.357170939445496
     },
     "M_light_wood__tee_white_closeup" : {
-      "new" : 8.629963040351868
+      "new" : 6.4564759731292725
     },
     "M_marble__jacket_beige_closeup" : {
-      "new" : 6.471911072731018
+      "new" : 4.576482057571411
     },
     "M_marble__tee_beige_closeup" : {
-      "new" : 8.2638680934906
+      "new" : 6.30663001537323
     },
     "M_marble__tee_black_closeup" : {
-      "new" : 6.308386921882629
+      "new" : 6.311215043067932
     },
     "M_navy_bedding__jacket_navy_closeup" : {
-      "new" : 3.758823037147522
+      "new" : 2.8908510208129883
     },
     "M_navy_bedding__tee_navy_closeup" : {
-      "new" : 8.175734043121338
+      "new" : 6.26947808265686
     },
     "M_navy_bedding__tee_white_closeup" : {
-      "new" : 8.333568930625916
+      "new" : 6.594834089279175
     },
     "M_pink_carpet__jacket_pink_closeup" : {
-      "new" : 6.1673829555511475
+      "new" : 4.556267976760864
     },
     "M_pink_carpet__tee_pink_closeup" : {
-      "new" : 10.761559009552002
+      "new" : 8.380813002586365
     },
     "M_red_blanket__jacket_red_closeup" : {
-      "new" : 5.7642470598220825
+      "new" : 4.827494978904724
     },
     "M_red_blanket__tee_red_closeup" : {
-      "new" : 10.83897602558136
+      "new" : 8.123834013938904
     },
     "M_red_blanket__tee_white_closeup" : {
-      "new" : 5.8668999671936035
+      "new" : 4.891732931137085
     },
     "M_white_plaster__jacket_white_closeup" : {
-      "new" : 7.4132349491119385
+      "new" : 6.857946038246155
     },
     "M_white_plaster__tee_white_closeup" : {
-      "new" : 4.681196928024292
+      "new" : 4.423374056816101
     },
     "M_white_sheet__jacket_white_closeup" : {
-      "new" : 7.072327017784119
+      "new" : 7.327363014221191
     },
     "M_white_sheet__tee_black_closeup" : {
-      "new" : 7.898008942604065
+      "new" : 7.938095927238464
     },
     "M_white_sheet__tee_white_closeup" : {
-      "new" : 6.722623109817505
+      "new" : 6.955289006233215
     },
     "X_002__jacket_closeup" : {
-      "new" : 3.247294068336487
+      "new" : 3.2936580181121826
     },
     "X_003__jacket_closeup" : {
-      "new" : 3.192566990852356
+      "new" : 3.1911749839782715
     },
     "X_004__jacket_closeup" : {
-      "new" : 3.213459014892578
+      "new" : 3.287016987800598
     },
     "X_005__tee_closeup" : {
-      "new" : 6.1679710149765015
+      "new" : 6.826030969619751
     },
     "X_006__trousers_closeup" : {
-      "new" : 5.179739952087402
+      "new" : 4.697134017944336
     },
     "X_007__tee_closeup" : {
-      "new" : 8.127768993377686
+      "new" : 6.5692830085754395
     },
     "X_009__trousers_closeup" : {
-      "new" : 9.683914065361023
+      "new" : 6.470026016235352
     },
     "X_010__tee_closeup" : {
-      "new" : 11.635717034339905
+      "new" : 6.848752021789551
     },
     "X_011__bag_closeup" : {
-      "new" : 9.349353075027466
+      "new" : 6.416253924369812
     },
     "X_012__jacket_closeup" : {
-      "new" : 4.297562003135681
+      "new" : 3.127887010574341
     },
     "X_013__jacket_closeup" : {
-      "new" : 4.044388055801392
+      "new" : 3.3610119819641113
     },
     "X_014__jacket_closeup" : {
-      "new" : 4.8365010023117065
+      "new" : 2.9326499700546265
     },
     "X_015__tee_closeup" : {
-      "new" : 10.870572924613953
+      "new" : 6.503737926483154
     },
     "X_016__jacket_closeup" : {
-      "new" : 5.145469069480896
+      "new" : 3.2291589975357056
     },
     "X_017__trousers_closeup" : {
-      "new" : 4.004860997200012
+      "new" : 3.0413639545440674
     },
     "X_018__bag_closeup" : {
-      "new" : 3.477584958076477
+      "new" : 3.1214120388031006
     },
     "X_019__tee_closeup" : {
-      "new" : 6.567036986351013
+      "new" : 7.23673403263092
     },
     "X_020__jacket_closeup" : {
-      "new" : 6.390954971313477
+      "new" : 4.946380019187927
     },
     "X_021__bag_closeup" : {
-      "new" : 5.096606969833374
+      "new" : 3.0537389516830444
     },
     "X_023__jacket_closeup" : {
-      "new" : 5.457504034042358
+      "new" : 3.005882978439331
     },
     "X_024__jacket_closeup" : {
-      "new" : 8.08000910282135
+      "new" : 3.1781809329986572
     },
     "X_025__bag_closeup" : {
-      "new" : 5.048215985298157
+      "new" : 2.9139150381088257
     },
     "X_026__tee_closeup" : {
-      "new" : 7.833217978477478
+      "new" : 6.192312002182007
     },
     "X_027__trousers_closeup" : {
-      "new" : 8.383058071136475
+      "new" : 6.560871005058289
     },
     "X_028__jacket_closeup" : {
-      "new" : 4.861710906028748
+      "new" : 3.274369955062866
     },
     "X_029__jacket_closeup" : {
-      "new" : 3.599400043487549
+      "new" : 3.4918570518493652
     },
     "X_030__tee_closeup" : {
-      "new" : 7.720955014228821
+      "new" : 6.462192058563232
     },
     "X_032__bag_closeup" : {
-      "new" : 3.901305913925171
+      "new" : 2.8643869161605835
     },
     "X_033__trousers_closeup" : {
-      "new" : 9.812838912010193
+      "new" : 6.789065003395081
     },
     "X_034__jacket_closeup" : {
-      "new" : 7.46541702747345
+      "new" : 7.167789101600647
     },
     "X_035__trousers_closeup" : {
-      "new" : 7.8013880252838135
+      "new" : 7.523726940155029
     },
     "X_036__tee_closeup" : {
-      "new" : 7.149181962013245
+      "new" : 7.447253942489624
     },
     "X_037__bag_closeup" : {
-      "new" : 5.695033073425293
+      "new" : 5.6518930196762085
     },
     "X_038__tee_closeup" : {
-      "new" : 11.720780968666077
+      "new" : 12.657835006713867
     },
     "X_039__jacket_closeup" : {
-      "new" : 6.945329070091248
+      "new" : 7.223371982574463
     }
   }
 }
