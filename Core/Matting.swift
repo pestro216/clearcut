@@ -177,6 +177,8 @@ public enum Matting {
             confidence = .failed("The item is too small to cut out reliably")
         } else if areaFrac > 0.92 {
             confidence = .check("The item fills almost the whole frame")
+        } else if seg.unsure {
+            confidence = .check("Hard to tell the item from the surface, check the right part was kept")
         } else if let f = flags.first {
             confidence = .check(f)
         } else if surfaceOutcome == .surfaceOnly {

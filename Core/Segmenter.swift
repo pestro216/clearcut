@@ -16,6 +16,10 @@ public struct Segmentation {
     public var zoomed: Bool
     /// What the network passes decided, for the test bench (doubtful, grey canvas verdict, ...).
     public var notes: [String: Double] = [:]
+    /// Neither model could vouch for which side is the item: a close-up or unclear photo that
+    /// Apple's subject finder didn't confirm and the grey canvas didn't settle. The cutout may be
+    /// the surface instead of the item, so the customer is asked to check it.
+    public var unsure = false
 }
 
 public enum Segmenter {
@@ -120,9 +124,13 @@ public enum Segmenter {
         network.unload()
         var small: RGBAImage? = nil
         var vision: Plane? = nil
+        var visionRan = false
         if Diagnostics.canSpare(450), let s = RGBAImage(cgImage: full, width: ww, height: wh) {
             small = s
-            if let cg = s.makeOpaqueCGImage(), let v = try? mask(of: cg, network: nil) { vision = v.prob }
+            if let cg = s.makeOpaqueCGImage() {
+                visionRan = true
+                if let v = try? mask(of: cg, network: nil) { vision = v.prob }
+            }
         }
         Diagnostics.note(vision == nil ? "second opinion skipped" : "second opinion ready")
         Diagnostics.note("network starts")
@@ -219,7 +227,17 @@ public enum Segmenter {
             _ = recoverParts(&prob, vision: vision, image: small)
             Diagnostics.note("second opinion done")
         }
-        return Segmentation(prob: prob, instanceCount: 1, zoomed: zoomed, notes: notes)
+        // Unsure: a doubtful photo where Apple's model saw no subject or a different one, and the
+        // grey canvas didn't settle it. On the surface matrix (runs 5 and close-ups 1) this caught
+        // 69 of 79 unusable cutouts the app had called good or flagged, for 7 more warnings on 308
+        // good ones; Woolfall's real close-ups are settled by the grey canvas, so none of them is
+        // flagged. When Apple's model didn't run (low memory) it says nothing either way.
+        let appleDoubts = vision != nil ? (agreement ?? 0) < appleDisagreement : visionRan
+        let unsure = isDoubtful && appleDoubts && !(canvasUsed && canvasKind == .grey)
+        notes["unsure"] = unsure ? 1 : 0
+        if let vision { notes["appleArea"] = Double(vision.data.reduce(0) { $0 + ($1 > 0.5 ? 1 : 0) }) / Double(max(1, vision.count)) }
+        notes["networkArea"] = Double(prob.data.reduce(0) { $0 + ($1 > 0.5 ? 1 : 0) }) / Double(max(1, prob.count))
+        return Segmentation(prob: prob, instanceCount: 1, zoomed: zoomed, notes: notes, unsure: unsure)
     }
 
     /// Adds back parts Apple's subject finder includes but the network left out: a cuff, the end

@@ -123,6 +123,21 @@ final class CoreTests: XCTestCase {
         if case .failed = m.confidence {} else { XCTFail("expected failure") }
     }
 
+    func testUnsureSegmentationAsksForACheck() {
+        // A clean item on a plain floor, which would be "good", but the segmenter couldn't vouch
+        // for which side is the item (a close-up neither model confirmed): the customer is asked.
+        let full = RGBAImage(width: 200, height: 200, fill: (200, 200, 200))
+        var prob = Plane(width: 200, height: 200)
+        for y in 50..<150 { for x in 50..<150 { prob.data[y * 200 + x] = 1 } }
+        var px = full
+        for y in 50..<150 { for x in 50..<150 { let p = (y * 200 + x) * 4; px.pixels[p] = 30; px.pixels[p + 1] = 40; px.pixels[p + 2] = 90 } }
+        let sure = Matting.refine(full: px, segmentation: Segmentation(prob: prob, instanceCount: 1, zoomed: false))
+        if case .check(let why) = sure.confidence { XCTAssertFalse(why.hasPrefix("Hard to tell")) }
+        let unsure = Matting.refine(full: px, segmentation: Segmentation(prob: prob, instanceCount: 1, zoomed: false, unsure: true))
+        guard case .check(let why) = unsure.confidence else { return XCTFail("expected a check, got \(unsure.confidence)") }
+        XCTAssertTrue(why.hasPrefix("Hard to tell"))
+    }
+
     // MARK: Shadows
 
     func testShadowFallsOutsideTheItemAndScalesWithThickness() throws {
